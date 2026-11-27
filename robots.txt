@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado.html
+Disallow: /obrigado
+
+Sitemap: https://ecoflux.net.br/sitemap.xml
