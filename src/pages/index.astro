@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Documentation from '../components/Documentation.astro';
+import Coverage from '../components/Coverage.astro';
+import DedicatedSimulator from '../components/DedicatedSimulator.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Footer from '../components/Footer.astro';
+import EmailModal from '../components/EmailModal.astro';
+import WhatsappFloating from '../components/WhatsappFloating.astro';
+import SiteScripts from '../components/SiteScripts.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EnvironmentalBusiness',
+      '@id': 'https://ecoflux.net.br/#organization',
+      name: 'EcoFlux Soluções e Logística',
+      legalName: 'ECOFLUX SOLUCOES E LOGISTICA',
+      taxID: '69.470.021/0001-77',
+      url: 'https://ecoflux.net.br/',
+      logo: 'https://ecoflux.net.br/assets/logo_ecoflux_sem_fundo.webp',
+      image: 'https://ecoflux.net.br/assets/og_ecoflux_share.jpg',
+      description:
+        'Serviços de coleta, transporte estadual e interestadual de resíduos perigosos (Classe I), não perigosos (Classe II) e infectantes com emissão de MTR e CDF.',
+      telephone: '+55-62-98287-5940',
+      email: 'comercial@ecoflux.net.br',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Morrinhos',
+        addressRegion: 'GO',
+        addressCountry: 'BR',
+      },
+      areaServed: [
+        { '@type': 'State', name: 'Goiás' },
+        { '@type': 'State', name: 'Tocantins' },
+        { '@type': 'State', name: 'Mato Grosso' },
+        { '@type': 'State', name: 'Mato Grosso do Sul' },
+        { '@type': 'State', name: 'Minas Gerais' },
+        { '@type': 'State', name: 'Bahia' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Quais licenças e documentos vocês fornecem para garantir conformidade na fiscalização?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Possuímos todas as licenças ambientais pertinentes para o transporte estadual e interestadual de resíduos perigosos (Classe I), não perigosos (Classe II) e infectantes. Realizamos a emissão e gestão do MTR (Manifesto de Transporte de Resíduos) e garantimos o encaminhamento a receptores finais devidamente licenciados para emissão do CDF (Certificado de Destinação Final).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Como funciona o cálculo do preço da coleta e do transporte?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'O orçamento é calculado de forma transparente com base em 3 variáveis: o tipo/classificação do resíduo, o volume estimado (peso ou metragem) e a localização da sua unidade (distância até o receptor final licenciado).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Vocês atendem apenas em Goiás ou fazem coleta em outros estados?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Atendemos Goiânia, todo o estado de Goiás (GO) e operamos com licença interestadual para Tocantins (TO), Mato Grosso (MT), Mato Grosso do Sul (MS), Minas Gerais (MG) e Bahia (BA).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Posso contratar uma coleta única (pontual) ou apenas contrato mensal fixo?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Você pode contratar ambos! Realizamos desde coletas únicas emergenciais até coletas programadas recorrentes (semanais, quinzenais ou mensais).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Para onde os resíduos coletados são levados?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Todos os resíduos têm rastreabilidade operacional e são entregues exclusivamente em receptores finais homologados e licenciados pelos órgãos ambientais (coprocessamento, incineração, autoclavagem, reciclagem ou aterros certificados).',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Coleta e Transporte de Resíduos Classe I, II e Infectantes | GO, TO, MT, MS, MG e BA"
+  description="Serviços de coleta, transporte estadual e interestadual de resíduos perigosos, não perigosos e infectantes. Rastreabilidade, emissão de MTR e CDF. Solicite cotação no WhatsApp!"
+  keywords="coleta de resíduos perigosos, transporte de resíduos classe 1 e 2, coleta de lixo infectante, transporte interestadual de resíduos Goiânia Goiás, emissão de MTR e CDF"
+  canonical="https://ecoflux.net.br/"
+  ogTitle="Coleta e Transporte de Resíduos Classe I, II e Infectantes | EcoFlux"
+  ogDescription="Coleta, transporte licenciado estadual/interestadual e destinação certificada de resíduos industriais, de saúde e agrícolas com MTR e CDF."
+  ogUrl="https://ecoflux.net.br/"
+  preloadHero={true}
+  jsonLd={jsonLd}
+  bodyId="top"
+>
+  <Header showQuickNav={true} showCoverageBadge={true} logoHref="#top" />
+
+  <main>
+    <Hero />
+    <Services />
+    <Documentation />
+    <Coverage />
+    <DedicatedSimulator />
+    <Faq />
+    <CtaBand />
+  </main>
+
+  <Footer />
+  <EmailModal />
+  <WhatsappFloating />
+  <SiteScripts />
+</BaseLayout>

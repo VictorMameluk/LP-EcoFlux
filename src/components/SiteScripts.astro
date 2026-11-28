@@ -1,0 +1,419 @@
+<script is:inline>
+  (function () {
+    'use strict';
+
+    // 1. Efeito Parallax GPU-Accelerated na Imagem da Dobra 1 (Hero)
+    (function setupHeroParallax() {
+      const heroSection = document.getElementById('heroSection');
+      const heroImg = document.getElementById('heroParallaxImg');
+      if (!heroSection || !heroImg) return;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      let ticking = false;
+
+      function updateParallax() {
+        ticking = false;
+        const rect = heroSection.getBoundingClientRect();
+        // Só atualiza enquanto a dobra 1 estiver visível no viewport
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+        // Deslocamento suave proporcional ao scroll (mais intenso no desktop, sutil no mobile)
+        const factor = window.innerWidth >= 768 ? 0.28 : 0.16;
+        const offset = Math.max(-72, Math.min(72, -rect.top * factor));
+        heroImg.style.setProperty('--hero-parallax-y', offset.toFixed(2) + 'px');
+      }
+
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateParallax);
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', updateParallax, { passive: true });
+      updateParallax();
+    })();
+
+    // 2. Helper de Rastreamento (integra com GA4 + Consent Mode v2 de /js/ecoflux-consent.js)
+    window.dataLayer = window.dataLayer || [];
+    const pushTracking = typeof window.pushTracking === 'function'
+      ? window.pushTracking
+      : function fallbackPushTracking(eventPayload) {
+          window.dataLayer.push(Object.assign({
+            timestamp: new Date().toISOString(),
+            page_location: window.location.href,
+            page_path: window.location.pathname
+          }, eventPayload));
+        };
+
+    // 3. Configuração Centralizada do WhatsApp da Empresa
+    const WHATSAPP_PHONE_RAW = '5562982875940';
+    const WHATSAPP_DIGITS = WHATSAPP_PHONE_RAW.replace(/\D/g, '');
+    const WHATSAPP_PHONE = (WHATSAPP_DIGITS.length === 10 || WHATSAPP_DIGITS.length === 11)
+      ? '55' + WHATSAPP_DIGITS
+      : WHATSAPP_DIGITS;
+
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(function (link) {
+      link.href = link.href.replace(/wa\.me\/[^?/#]+/, 'wa.me/' + WHATSAPP_PHONE);
+    });
+    document.querySelectorAll('[data-whatsapp-display]').forEach(function (el) {
+      el.textContent = WHATSAPP_PHONE.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, 'WhatsApp: ($1) $2-$3');
+    });
+
+    // 4. Rastreamento Automático de Cliques em [data-tracking]
+    document.addEventListener('click', function (event) {
+      const target = event.target.closest('[data-tracking]');
+      if (!target) return;
+
+      const trackingId = target.getAttribute('data-tracking');
+      const trackingMap = {
+        'logo-header-home': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'logo_header_home', cta_location: 'header' },
+        'cta-header-whatsapp': { event: 'cta_click', event_category: 'lead_generation', event_action: 'click_whatsapp', event_label: 'cta_header_whatsapp', cta_location: 'header' },
+        'cta-hero-whatsapp': { event: 'cta_click', event_category: 'lead_generation', event_action: 'click_whatsapp', event_label: 'cta_hero_whatsapp', cta_location: 'hero' },
+        'cta-hero-residuos': { event: 'navigation_click', event_category: 'engagement', event_action: 'click', event_label: 'ver_residuos_hero', cta_location: 'hero' },
+        'cta-card-classe1': { event: 'cta_click', event_category: 'lead_generation', event_action: 'click_whatsapp', event_label: 'card_residuo_classe_1', cta_location: 'services_section' },
+        'cta-card-rss': { event: 'cta_click', event_category: 'lead_generation', event_action: 'click_whatsapp', event_label: 'card_residuo_rss', cta_location: 'services_section' },
+        'cta-card-classe2': { event: 'cta_click', event_category: 'lead_generation', event_action: 'click_whatsapp', event_label: 'card_residuo_classe_2', cta_location: 'services_section' },
+        'cta-documentacao-whatsapp': { event: 'cta_click', event_category: 'lead_generation', event_action: 'click_whatsapp', event_label: 'cta_documentacao_whatsapp', cta_location: 'documentation_section' },
+        'cta-footer-whatsapp': { event: 'cta_click', event_category: 'lead_generation', event_action: 'click_whatsapp', event_label: 'cta_footer_whatsapp', cta_location: 'footer_cta' },
+        'cta-footer-email': { event: 'cta_click', event_category: 'lead_generation', event_action: 'click_email', event_label: 'cta_footer_email', cta_location: 'footer_cta' },
+        'whatsapp-floating': { event: 'external_link_click', event_category: 'lead_generation', event_action: 'click_whatsapp', event_label: 'falar_com_especialista', cta_location: 'floating_button' },
+        'lead-form-hero-submit': { event: 'cta_click', event_category: 'engagement', event_action: 'form_submit_attempt', event_label: 'simulador_hero_submit_click', cta_location: 'hero_simulator' },
+        'lead-form-dedicated-submit': { event: 'cta_click', event_category: 'engagement', event_action: 'form_submit_attempt', event_label: 'simulador_dedicado_submit_click', cta_location: 'dedicated_simulator' },
+        'quicknav-residuos': { event: 'quicknav_click', event_category: 'navigation', event_action: 'click', event_label: 'quicknav_residuos', cta_location: 'mobile_quicknav' },
+        'quicknav-documentacao': { event: 'quicknav_click', event_category: 'navigation', event_action: 'click', event_label: 'quicknav_documentacao', cta_location: 'mobile_quicknav' },
+        'quicknav-cobertura': { event: 'quicknav_click', event_category: 'navigation', event_action: 'click', event_label: 'quicknav_cobertura', cta_location: 'mobile_quicknav' },
+        'quicknav-cotacao': { event: 'quicknav_click', event_category: 'navigation', event_action: 'click', event_label: 'quicknav_cotacao', cta_location: 'mobile_quicknav' },
+        'quicknav-faq': { event: 'quicknav_click', event_category: 'navigation', event_action: 'click', event_label: 'quicknav_faq', cta_location: 'mobile_quicknav' },
+        'faq-item-1': { event: 'faq_interaction', event_category: 'engagement', event_action: 'toggle_faq', event_label: 'faq_1_licencas_documentos', cta_location: 'faq_section' },
+        'faq-item-2': { event: 'faq_interaction', event_category: 'engagement', event_action: 'toggle_faq', event_label: 'faq_2_calculo_preco', cta_location: 'faq_section' },
+        'faq-item-3': { event: 'faq_interaction', event_category: 'engagement', event_action: 'toggle_faq', event_label: 'faq_3_estados_atendidos', cta_location: 'faq_section' },
+        'faq-item-4': { event: 'faq_interaction', event_category: 'engagement', event_action: 'toggle_faq', event_label: 'faq_4_coleta_unica_ou_mensal', cta_location: 'faq_section' },
+        'faq-item-5': { event: 'faq_interaction', event_category: 'engagement', event_action: 'toggle_faq', event_label: 'faq_5_destinacao_residuos', cta_location: 'faq_section' },
+        'footer-nav-classe1': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'footer_nav_classe1', cta_location: 'footer' },
+        'footer-nav-infectantes': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'footer_nav_infectantes', cta_location: 'footer' },
+        'footer-nav-classe2': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'footer_nav_classe2', cta_location: 'footer' },
+        'footer-nav-setores': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'footer_nav_setores', cta_location: 'footer' },
+        'footer-nav-mtr': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'footer_nav_mtr', cta_location: 'footer' },
+        'footer-nav-cdf': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'footer_nav_cdf', cta_location: 'footer' },
+        'footer-nav-privacidade': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'footer_nav_privacidade', cta_location: 'footer' },
+        'footer-nav-termos': { event: 'navigation_click', event_category: 'navigation', event_action: 'click', event_label: 'footer_nav_termos', cta_location: 'footer' },
+        'footer-cookie-preferences': { event: 'privacy_interaction', event_category: 'privacy', event_action: 'open_preferences', event_label: 'footer_cookie_preferences', cta_location: 'footer' },
+        'footer-map-toggle': { event: 'map_interaction', event_category: 'engagement', event_action: 'toggle_map', event_label: 'footer_map_toggle', cta_location: 'footer' },
+        'footer-map-open-gmaps': { event: 'external_link_click', event_category: 'engagement', event_action: 'open_google_maps', event_label: 'footer_map_google_maps', cta_location: 'footer_map' },
+        'footer-map-open-waze': { event: 'external_link_click', event_category: 'engagement', event_action: 'open_waze', event_label: 'footer_map_waze', cta_location: 'footer_map' },
+        'footer-map-mobile-selector': { event: 'map_interaction', event_category: 'engagement', event_action: 'open_route_selector', event_label: 'footer_map_mobile_selector', cta_location: 'footer_map' }
+      };
+
+      pushTracking(
+        trackingMap[trackingId] || {
+          event: 'interaction_click',
+          event_category: 'engagement',
+          event_action: 'click',
+          event_label: trackingId
+        }
+      );
+    });
+
+    // 5. Simuladores de Cotação (Spinner + Fallback Pop-up + sessionStorage + obrigado.html)
+    function setupSimulatorForm(formId, errorId, successId, fieldIds) {
+      const form = document.getElementById(formId);
+      const errorEl = document.getElementById(errorId);
+      const successEl = document.getElementById(successId);
+      if (!form) return;
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const labelSpan = submitBtn ? submitBtn.querySelector('.btn-label') : null;
+      const defaultIcon = submitBtn ? submitBtn.querySelector('.btn-icon-default') : null;
+      const spinnerIcon = submitBtn ? submitBtn.querySelector('.btn-spinner') : null;
+      const originalText = labelSpan ? labelSpan.textContent : '';
+
+      function setSubmitLoading(isLoading, loadingText) {
+        if (!submitBtn) return;
+        submitBtn.disabled = isLoading;
+        submitBtn.setAttribute('aria-busy', isLoading ? 'true' : 'false');
+        if (defaultIcon) defaultIcon.classList.toggle('hidden', isLoading);
+        if (spinnerIcon) spinnerIcon.classList.toggle('hidden', !isLoading);
+        if (labelSpan) labelSpan.textContent = isLoading ? (loadingText || 'Preparando WhatsApp...') : originalText;
+      }
+
+      window.addEventListener('pageshow', function () {
+        setSubmitLoading(false);
+      });
+
+      const requiredFields = [
+        document.getElementById(fieldIds.waste),
+        document.getElementById(fieldIds.volume),
+        document.getElementById(fieldIds.location)
+      ];
+
+      requiredFields.forEach(function (field) {
+        if (!field) return;
+        ['input', 'change'].forEach(function (evtName) {
+          field.addEventListener(evtName, function () {
+            if (field.value.trim()) {
+              field.classList.remove('border-red-500', 'ring-2', 'ring-red-500/30');
+              field.removeAttribute('aria-invalid');
+            }
+          });
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (submitBtn && submitBtn.disabled) return;
+
+        const waste = requiredFields[0] ? requiredFields[0].value.trim() : '';
+        const volume = requiredFields[1] ? requiredFields[1].value.trim() : '';
+        const location = requiredFields[2] ? requiredFields[2].value.trim() : '';
+        const docsEl = document.getElementById(fieldIds.docs);
+        const docs = (docsEl && docsEl.checked) ? 'Sim (MTR e CDF)' : 'Não informado';
+
+        let firstInvalid = null;
+        requiredFields.forEach(function (field) {
+          if (!field) return;
+          if (!field.value.trim()) {
+            field.classList.add('border-red-500', 'ring-2', 'ring-red-500/30');
+            field.setAttribute('aria-invalid', 'true');
+            if (!firstInvalid) firstInvalid = field;
+          } else {
+            field.classList.remove('border-red-500', 'ring-2', 'ring-red-500/30');
+            field.removeAttribute('aria-invalid');
+          }
+        });
+
+        if (firstInvalid) {
+          if (successEl) successEl.classList.add('hidden');
+          if (errorEl) errorEl.classList.remove('hidden');
+          firstInvalid.focus();
+          pushTracking({
+            event: 'form_validation_error',
+            event_category: 'engagement',
+            event_action: 'validation_failed',
+            event_label: 'simulador_whatsapp_' + formId
+          });
+          return;
+        }
+
+        if (errorEl) errorEl.classList.add('hidden');
+        setSubmitLoading(true, 'Preparando WhatsApp...');
+
+        const messageText = [
+          'Olá, equipe EcoFlux! Vim pelo site e gostaria de solicitar uma cotação rápida:',
+          '',
+          '• *Tipo de Resíduo:* ' + waste,
+          '• *Volume Estimado:* ' + volume,
+          '• *Cidade / UF:* ' + location,
+          '• *Necessita MTR/CDF:* ' + docs,
+          '',
+          'Poderiam me passar uma estimativa de valores e prazos para coleta e transporte?'
+        ].join('\n');
+
+        const whatsappUrl = 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(messageText);
+
+        let popupBlocked = false;
+        try {
+          const waWindow = window.open(whatsappUrl, '_blank');
+          if (waWindow && !waWindow.closed) {
+            try { waWindow.opener = null; } catch (_) {}
+          } else {
+            popupBlocked = true;
+          }
+        } catch (_) {
+          popupBlocked = true;
+        }
+
+        try {
+          window.sessionStorage.setItem('ecoflux_last_quote', JSON.stringify({
+            waste: waste,
+            volume: volume,
+            location: location,
+            docs: docs,
+            formId: formId,
+            whatsappUrl: whatsappUrl,
+            messageText: messageText,
+            popupBlocked: popupBlocked,
+            createdAt: new Date().toISOString()
+          }));
+        } catch (_) {}
+
+        if (successEl) {
+          successEl.innerHTML = popupBlocked
+            ? 'Seu navegador bloqueou a abertura automática. Redirecionando para a confirmação ou <a href="' + whatsappUrl + '" target="_blank" rel="noopener noreferrer" class="underline font-bold">clique aqui para abrir o WhatsApp</a>.'
+            : 'Solicitação pronta! Abrindo o WhatsApp e carregando a confirmação...';
+          successEl.classList.remove('hidden');
+        }
+
+        pushTracking({
+          event: 'generate_lead',
+          event_category: 'lead_generation',
+          event_action: 'form_submit_success',
+          event_label: 'simulador_whatsapp_' + formId,
+          waste_type: waste,
+          waste_volume: volume,
+          waste_location: location,
+          include_docs: docs,
+          popup_blocked: popupBlocked
+        });
+
+        window.setTimeout(function () {
+          window.location.href = '/obrigado.html';
+        }, 550);
+      });
+    }
+
+    setupSimulatorForm('heroSimulatorForm', 'heroFormError', 'heroFormSuccess', {
+      waste: 'hero_waste_type',
+      volume: 'hero_volume',
+      location: 'hero_location',
+      docs: 'hero_docs'
+    });
+
+    setupSimulatorForm('dedicatedSimulatorForm', 'dedFormError', 'dedFormSuccess', {
+      waste: 'ded_waste_type',
+      volume: 'ded_volume',
+      location: 'ded_location',
+      docs: 'ded_docs'
+    });
+
+    // 6. Mapa Expansível no Footer + Loading + Modal de E-mail
+    (function setupFooterInteractions() {
+      const mapToggleBtn = document.getElementById('footerMapToggleBtn');
+      const mapToggleLabel = document.getElementById('footerMapToggleLabel');
+      const mapToggleChevron = document.getElementById('footerMapToggleChevron');
+      const mapContainer = document.getElementById('footerMapContainer');
+      const mapIframe = document.getElementById('footerMapIframe');
+      const mapLoader = document.getElementById('footerMapLoader');
+      const mobileRouteBtn = document.getElementById('mobileRouteMenuBtn');
+      const mobileRouteMenu = document.getElementById('mobileRouteMenu');
+      let mapLoaded = false;
+
+      function finishMapLoading() {
+        if (mapLoaded) return;
+        mapLoaded = true;
+        if (mapIframe) {
+          mapIframe.classList.remove('opacity-0');
+          mapIframe.classList.add('opacity-100');
+        }
+        if (mapLoader) {
+          mapLoader.classList.add('opacity-0', 'pointer-events-none');
+          window.setTimeout(function () {
+            mapLoader.classList.add('hidden');
+          }, 320);
+        }
+        if (mapToggleBtn) {
+          mapToggleBtn.setAttribute('aria-busy', 'false');
+          if (mapContainer && !mapContainer.classList.contains('hidden') && mapToggleLabel) {
+            mapToggleLabel.textContent = 'Ocultar Mapa';
+          }
+        }
+      }
+
+      if (mapIframe) {
+        mapIframe.addEventListener('load', function () {
+          if (mapIframe.getAttribute('src')) finishMapLoading();
+        });
+      }
+
+      if (mapToggleBtn && mapContainer) {
+        mapToggleBtn.addEventListener('click', function () {
+          const isHidden = mapContainer.classList.contains('hidden');
+          if (isHidden) {
+            mapContainer.classList.remove('hidden');
+            mapToggleBtn.setAttribute('aria-expanded', 'true');
+            if (mapToggleChevron) mapToggleChevron.classList.add('rotate-180');
+
+            if (mapIframe && !mapIframe.getAttribute('src')) {
+              mapToggleBtn.setAttribute('aria-busy', 'true');
+              if (mapToggleLabel) mapToggleLabel.textContent = 'Carregando Mapa...';
+              if (mapLoader) mapLoader.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+              mapIframe.setAttribute('src', mapIframe.getAttribute('data-src'));
+              window.setTimeout(finishMapLoading, 7000);
+            } else if (mapToggleLabel) {
+              mapToggleLabel.textContent = mapLoaded ? 'Ocultar Mapa' : 'Carregando Mapa...';
+            }
+          } else {
+            mapContainer.classList.add('hidden');
+            mapToggleBtn.setAttribute('aria-expanded', 'false');
+            mapToggleBtn.setAttribute('aria-busy', 'false');
+            if (mapToggleLabel) mapToggleLabel.textContent = 'Ver Mapa';
+            if (mapToggleChevron) mapToggleChevron.classList.remove('rotate-180');
+            if (mobileRouteMenu) mobileRouteMenu.classList.add('hidden');
+          }
+        });
+      }
+
+      if (mobileRouteBtn && mobileRouteMenu) {
+        mobileRouteBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isMenuHidden = mobileRouteMenu.classList.contains('hidden');
+          mobileRouteMenu.classList.toggle('hidden', !isMenuHidden);
+          mobileRouteBtn.setAttribute('aria-expanded', isMenuHidden ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!mobileRouteMenu.classList.contains('hidden') && !mobileRouteMenu.contains(e.target) && e.target !== mobileRouteBtn) {
+            mobileRouteMenu.classList.add('hidden');
+            mobileRouteBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const emailModal = document.getElementById('emailContactModal');
+      const closeEmailModalBtn = document.getElementById('closeEmailModalBtn');
+      const copyEmailBtn = document.getElementById('copyEmailAddressBtn');
+      const copyEmailBtnText = document.getElementById('copyEmailBtnText');
+      const emailTriggers = document.querySelectorAll('[data-email-trigger="true"]');
+
+      function isMobileClient() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+          (window.matchMedia && window.matchMedia('(max-width: 767px) and (pointer: coarse)').matches);
+      }
+
+      function closeEmailModal() {
+        if (!emailModal) return;
+        emailModal.classList.add('hidden');
+        emailModal.classList.remove('flex');
+      }
+
+      emailTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+          if (isMobileClient()) return;
+          e.preventDefault();
+          if (!emailModal) return;
+          emailModal.classList.remove('hidden');
+          emailModal.classList.add('flex');
+        });
+      });
+
+      if (closeEmailModalBtn) closeEmailModalBtn.addEventListener('click', closeEmailModal);
+      if (emailModal) {
+        emailModal.addEventListener('click', function (e) {
+          if (e.target === emailModal) closeEmailModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeEmailModal();
+      });
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('comercial@ecoflux.net.br').then(function () {
+              if (copyEmailBtnText) copyEmailBtnText.textContent = 'Copiado!';
+              window.setTimeout(function () {
+                if (copyEmailBtnText) copyEmailBtnText.textContent = 'Copiar';
+              }, 2200);
+            });
+          }
+        });
+      }
+    })();
+  })();
+</script>

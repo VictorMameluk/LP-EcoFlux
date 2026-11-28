@@ -31,7 +31,7 @@
         return parsed;
       }
     } catch (_) {
-      // Ignora falhas de acesso ao localStorage (modo restrito)
+      // Ignora falhas de acesso ao localStorage
     }
     return null;
   }
@@ -46,7 +46,7 @@
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(payload));
     } catch (_) {
-      // Ignora falhas de gravação no localStorage
+      // Ignora falhas de gravação
     }
     return payload;
   }
@@ -114,7 +114,6 @@
 
     window.dataLayer.push(enrichedPayload);
 
-    // Envia como evento oficial do GA4 via gtag('event', ...)
     if (eventPayload.event && typeof window.gtag === 'function') {
       const gaParams = Object.assign({}, eventPayload);
       delete gaParams.event;
@@ -140,7 +139,7 @@
   }
 
   // =========================================================================
-  // 5. Banner de Cookies LGPD (Discreto, Zero Impacto no LCP, Sem Sobrepor WhatsApp)
+  // 5. Banner de Cookies LGPD (Paleta Clara EcoFlux, Zero Impacto no LCP)
   // =========================================================================
   let bannerEl = null;
 
@@ -158,59 +157,57 @@
     wrapper.id = 'ecofluxCookieBanner';
     wrapper.setAttribute('role', 'region');
     wrapper.setAttribute('aria-label', 'Preferências de cookies e privacidade');
-    // Mobile: bottom-24 (96px) fica acima do botão flutuante do WhatsApp (bottom-4, altura ~56px)
-    // Desktop (sm+): canto inferior esquerdo (sm:bottom-6 sm:left-6), oposto ao WhatsApp na direita
+    // Mobile: bottom-24 (96px) fica acima do botão flutuante do WhatsApp (bottom-4)
+    // Desktop (sm+): canto inferior esquerdo (sm:bottom-6 sm:left-6), oposto ao WhatsApp
     wrapper.className =
-      'fixed bottom-24 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md z-40 ' +
-      'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-slate-800 dark:text-slate-100 ' +
-      'border border-slate-200 dark:border-slate-700/90 rounded-2xl shadow-2xl p-4 sm:p-5 ' +
+      'fixed bottom-24 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md z-50 ' +
+      'bg-[#FBFBF7]/95 backdrop-blur-md text-[#12263A] ' +
+      'border border-[#DCE7E2] rounded-2xl shadow-xl p-4 sm:p-5 ' +
       'transition-all duration-300 opacity-0 translate-y-3 hidden';
 
     wrapper.innerHTML =
       '<div class="space-y-3">' +
         '<div class="flex items-start justify-between gap-3">' +
           '<div class="flex items-start gap-2.5">' +
-            '<span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#005BAB]/10 dark:bg-blue-950/80 text-[#005BAB] dark:text-blue-400" aria-hidden="true">' +
+            '<span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E8F6EC] text-[#1E8E3E]" aria-hidden="true">' +
               '<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">' +
                 '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />' +
               '</svg>' +
             '</span>' +
             '<div>' +
-              '<p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">Sua privacidade na EcoFlux</p>' +
-              '<p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">' +
-                'Utilizamos cookies essenciais e, com seu consentimento, cookies analíticos para medir acessos e melhorar o atendimento. Consulte nossa ' +
-                '<a href="/privacidade.html" data-tracking="cookie-banner-privacy-link" class="underline font-semibold text-[#005BAB] dark:text-blue-400 hover:opacity-80">Política de Privacidade</a>.' +
+              '<p class="text-xs sm:text-sm font-bold text-[#12263A] leading-snug">Sua privacidade na EcoFlux</p>' +
+              '<p class="text-[11px] sm:text-xs text-[#3E5263] leading-relaxed mt-1">' +
+                'Utilizamos cookies essenciais e, com seu consentimento, cookies analíticos para melhorar o atendimento. Consulte nossa ' +
+                '<a href="/privacidade.html" data-tracking="cookie-banner-privacy-link" class="underline font-semibold text-[#0066B3] hover:text-[#004E8C]">Política de Privacidade</a>.' +
               '</p>' +
             '</div>' +
           '</div>' +
         '</div>' +
 
-        // Painel de personalização (recolhido por padrão)
-        '<div id="ecofluxCookiePrefsPanel" class="hidden pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">' +
+        '<div id="ecofluxCookiePrefsPanel" class="hidden pt-2.5 border-t border-[#DCE7E2] space-y-2.5 text-xs">' +
           '<label class="flex items-center justify-between gap-3 py-1">' +
-            '<span><strong class="text-slate-900 dark:text-white block">Essenciais</strong><span class="text-[11px] text-slate-500 dark:text-slate-400">Necessários para o funcionamento do site.</span></span>' +
-            '<span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">Sempre ativo</span>' +
+            '<span><strong class="text-[#12263A] block">Essenciais</strong><span class="text-[11px] text-[#5E7282]">Necessários para o funcionamento do site.</span></span>' +
+            '<span class="text-[11px] font-semibold text-[#1E8E3E] shrink-0">Sempre ativo</span>' +
           '</label>' +
           '<label for="ecofluxConsentAnalytics" class="flex items-center justify-between gap-3 py-1 cursor-pointer">' +
-            '<span><strong class="text-slate-900 dark:text-white block">Estatísticas (GA4)</strong><span class="text-[11px] text-slate-500 dark:text-slate-400">Medição de audiência e desempenho das páginas.</span></span>' +
-            '<input type="checkbox" id="ecofluxConsentAnalytics" class="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[#005BAB] focus:ring-[#005BAB] bg-white dark:bg-slate-800 shrink-0" ' + (currentPrefs.analytics ? 'checked' : '') + ' />' +
+            '<span><strong class="text-[#12263A] block">Estatísticas (GA4)</strong><span class="text-[11px] text-[#5E7282]">Medição de audiência e desempenho das páginas.</span></span>' +
+            '<input type="checkbox" id="ecofluxConsentAnalytics" class="h-4 w-4 rounded border-[#CBD8D2] text-[#0066B3] focus:ring-[#0066B3] bg-white shrink-0" ' + (currentPrefs.analytics ? 'checked' : '') + ' />' +
           '</label>' +
           '<label for="ecofluxConsentMarketing" class="flex items-center justify-between gap-3 py-1 cursor-pointer">' +
-            '<span><strong class="text-slate-900 dark:text-white block">Mídia e Conversões</strong><span class="text-[11px] text-slate-500 dark:text-slate-400">Atribuição de campanhas e anúncios B2B.</span></span>' +
-            '<input type="checkbox" id="ecofluxConsentMarketing" class="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[#005BAB] focus:ring-[#005BAB] bg-white dark:bg-slate-800 shrink-0" ' + (currentPrefs.marketing ? 'checked' : '') + ' />' +
+            '<span><strong class="text-[#12263A] block">Mídia e Conversões</strong><span class="text-[11px] text-[#5E7282]">Atribuição de campanhas e anúncios B2B.</span></span>' +
+            '<input type="checkbox" id="ecofluxConsentMarketing" class="h-4 w-4 rounded border-[#CBD8D2] text-[#0066B3] focus:ring-[#0066B3] bg-white shrink-0" ' + (currentPrefs.marketing ? 'checked' : '') + ' />' +
           '</label>' +
         '</div>' +
 
-        // Botões de ação
         '<div id="ecofluxCookieDefaultActions" class="flex flex-wrap items-center gap-2 pt-0.5">' +
-          '<button type="button" id="ecofluxCookieAcceptBtn" class="flex-1 min-w-[110px] bg-[#005BAB] hover:bg-[#004582] text-white font-bold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#005BAB] outline-none">Aceitar</button>' +
-          '<button type="button" id="ecofluxCookieRejectBtn" class="flex-1 min-w-[110px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-slate-400 outline-none">Apenas essenciais</button>' +
-          '<button type="button" id="ecofluxCookieCustomizeBtn" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline px-1.5 py-1 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#005BAB] rounded outline-none">Personalizar</button>' +
+          '<button type="button" id="ecofluxCookieAcceptBtn" class="flex-1 min-w-[110px] bg-[#0066B3] hover:bg-[#004E8C] text-white font-bold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0066B3] outline-none">Aceitar</button>' +
+          '<button type="button" id="ecofluxCookieRejectBtn" class="flex-1 min-w-[110px] bg-[#EDF5F1] hover:bg-[#E1EFE8] text-[#12263A] font-semibold text-xs px-3.5 py-2 rounded-lg border border-[#DCE7E2] transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0066B3] outline-none">Apenas essenciais</button>' +
+          '<button type="button" id="ecofluxCookieCustomizeBtn" class="text-[11px] font-semibold text-[#5E7282] hover:text-[#12263A] underline px-1.5 py-1 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0066B3] rounded outline-none">Personalizar</button>' +
         '</div>' +
 
         '<div id="ecofluxCookieCustomActions" class="hidden flex items-center gap-2 pt-0.5">' +
-          '<button type="button" id="ecofluxCookieSaveBtn" class="flex-1 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#16A34A] outline-none">Salvar preferências</button>' +
-          '<button type="button" id="ecofluxCookieBackBtn" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-slate-400 outline-none">Voltar</button>' +
+          '<button type="button" id="ecofluxCookieSaveBtn" class="flex-1 bg-[#1E8E3E] hover:bg-[#157331] text-white font-bold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1E8E3E] outline-none">Salvar preferências</button>' +
+          '<button type="button" id="ecofluxCookieBackBtn" class="bg-[#EDF5F1] hover:bg-[#E1EFE8] text-[#12263A] font-semibold text-xs px-3 py-2 rounded-lg border border-[#DCE7E2] transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0066B3] outline-none">Voltar</button>' +
         '</div>' +
       '</div>';
 
@@ -287,8 +284,10 @@
 
     el.classList.remove('hidden');
     window.requestAnimationFrame(function () {
-      el.classList.remove('opacity-0', 'translate-y-3');
-      el.classList.add('opacity-100', 'translate-y-0');
+      window.requestAnimationFrame(function () {
+        el.classList.remove('opacity-0', 'translate-y-3');
+        el.classList.add('opacity-100', 'translate-y-0');
+      });
     });
   }
 
@@ -301,18 +300,20 @@
     }, 280);
   }
 
-  // API pública para reabrir preferências a partir do rodapé ou da Política de Privacidade
   window.EcoFluxConsent = {
     measurementId: measurementId,
     openPreferences: function () {
       showBanner(true);
+    },
+    resetConsent: function () {
+      try { window.localStorage.removeItem(CONSENT_STORAGE_KEY); } catch (_) {}
+      showBanner(false);
     },
     getConsent: readSavedConsent,
     updateConsent: applyConsentUpdate
   };
 
   function initBannerLifecycle() {
-    // Delegação global para botões "Preferências de Cookies"
     document.addEventListener('click', function (e) {
       const trigger = e.target.closest('[data-cookie-settings-trigger]');
       if (!trigger) return;
@@ -320,23 +321,12 @@
       showBanner(true);
     });
 
-    // Se ainda não há consentimento salvo, aguarda o load/idle para zero impacto no LCP
+    // Aguarda o load + 650ms para não interferir no LCP da dobra 1
     if (!readSavedConsent()) {
       const scheduleShow = function () {
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(
-            function () {
-              window.setTimeout(function () {
-                if (!readSavedConsent()) showBanner(false);
-              }, 700);
-            },
-            { timeout: 1800 }
-          );
-        } else {
-          window.setTimeout(function () {
-            if (!readSavedConsent()) showBanner(false);
-          }, 900);
-        }
+        window.setTimeout(function () {
+          if (!readSavedConsent()) showBanner(false);
+        }, 650);
       };
 
       if (document.readyState === 'complete') {
@@ -353,4 +343,3 @@
     initBannerLifecycle();
   }
 })();
-

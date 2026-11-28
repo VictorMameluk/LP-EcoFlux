@@ -1,18 +1,25 @@
 {
   "name": "lp-residuos",
-  "version": "1.0.0",
-  "main": "index.js",
+  "version": "2.0.0",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify && node build.js",
-    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "ecoflux",
+    "residuos",
+    "astro",
+    "tailwindcss"
+  ],
+  "author": "VM Studios",
   "license": "ISC",
-  "description": "",
+  "description": "Landing page institucional e de captação comercial da EcoFlux Soluções e Logística em Astro + Tailwind CSS v4",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.3.8",
     "tailwindcss": "^4.3.3"
   }
 }

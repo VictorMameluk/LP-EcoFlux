@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  robots?: string;
+  keywords?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogUrl?: string;
+  preloadHero?: boolean;
+  jsonLd?: Record<string, unknown>;
+  bodyId?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  robots = 'index, follow',
+  keywords,
+  ogTitle = title,
+  ogDescription = description,
+  ogUrl = canonical,
+  preloadHero = false,
+  jsonLd,
+  bodyId,
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO & Metadados Estratégicos -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {keywords && <meta name="keywords" content={keywords} />}
+  <meta name="robots" content={robots} />
+  <link rel="canonical" href={canonical} />
+
+  <!-- Favicon & Ícones de Aba (Caminhos absolutos compatíveis com rotas profundas e 404) -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+
+  <!-- Open Graph / Redes Sociais -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="EcoFlux Soluções e Logística" />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={ogDescription} />
+  <meta property="og:image" content="https://ecoflux.net.br/assets/og_ecoflux_share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:image:alt" content="EcoFlux Soluções e Logística - Coleta e Transporte de Resíduos" />
+  <meta property="og:url" content={ogUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={ogTitle} />
+  <meta name="twitter:description" content={ogDescription} />
+  <meta name="twitter:image" content="https://ecoflux.net.br/assets/og_ecoflux_share.jpg" />
+
+  <!-- Core Web Vitals: Preload do Elemento LCP Real (Frota de Caminhões Hero) -->
+  {preloadHero && (
+    <link rel="preload" as="image" href="/assets/hero_frota_caminhoes.webp" fetchpriority="high" type="image/webp" />
+  )}
+
+  <!-- Google Analytics 4 + Consent Mode v2 + Banner LGPD (constante centralizada em public/js/ecoflux-consent.js) -->
+  <script is:inline src="/js/ecoflux-consent.js"></script>
+
+  <!-- Dados Estruturados Schema.org (JSON-LD) -->
+  {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body id={bodyId} class="min-h-screen flex flex-col bg-[#F7FAF8] text-[#3E5263] antialiased selection:bg-[#0066B3] selection:text-white">
+  <slot />
+</body>
+</html>
