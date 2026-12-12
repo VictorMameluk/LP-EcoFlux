@@ -184,7 +184,8 @@
 
 <script is:inline>
   (function () {
-    const tabs = document.querySelectorAll('[data-doc-tab]');
+    const section = document.getElementById('documentacao');
+    const tabs = Array.from(document.querySelectorAll('[data-doc-tab]'));
     const badgeEl = document.getElementById('docPreviewBadge');
     const titleEl = document.getElementById('docPreviewTitle');
     const descEl = document.getElementById('docPreviewDesc');
@@ -192,44 +193,71 @@
     const tagEl = document.getElementById('docPreviewTag');
     if (!tabs.length) return;
 
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) {
-          t.setAttribute('aria-selected', 'false');
-          t.classList.add('opacity-75');
-          const arrow = t.querySelector('.doc-tab-arrow');
-          const title = t.querySelector('.doc-tab-title');
-          if (arrow) {
-            arrow.classList.remove('text-[#009EE3]');
-            arrow.classList.add('text-[#5A7184]', 'opacity-0');
-          }
-          if (title) {
-            title.classList.remove('text-[#122B3F]');
-            title.classList.add('text-[#3F5568]');
-          }
-        });
+    let currentIndex = 0;
+    let isPaused = false;
 
-        tab.setAttribute('aria-selected', 'true');
-        tab.classList.remove('opacity-75');
-        const activeArrow = tab.querySelector('.doc-tab-arrow');
-        const activeTitle = tab.querySelector('.doc-tab-title');
-        if (activeArrow) {
-          activeArrow.classList.remove('text-[#5A7184]', 'opacity-0');
-          activeArrow.classList.add('text-[#009EE3]');
-        }
-        if (activeTitle) {
-          activeTitle.classList.remove('text-[#3F5568]');
-          activeTitle.classList.add('text-[#122B3F]');
-        }
+    function activateTab(index) {
+      const tab = tabs[index];
+      if (!tab) return;
+      currentIndex = index;
 
-        if (badgeEl) badgeEl.textContent = tab.getAttribute('data-badge') || '';
-        if (titleEl) titleEl.textContent = tab.getAttribute('data-title') || '';
-        if (descEl) descEl.textContent = tab.getAttribute('data-desc') || '';
-        if (tagEl) tagEl.textContent = tab.getAttribute('data-tag') || '';
-        if (imgEl && tab.getAttribute('data-img')) {
-          imgEl.src = tab.getAttribute('data-img');
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.add('opacity-75');
+        const arrow = t.querySelector('.doc-tab-arrow');
+        const title = t.querySelector('.doc-tab-title');
+        if (arrow) {
+          arrow.classList.remove('text-[#009EE3]');
+          arrow.classList.add('text-[#5A7184]', 'opacity-0');
+        }
+        if (title) {
+          title.classList.remove('text-[#122B3F]');
+          title.classList.add('text-[#3F5568]');
         }
       });
+
+      tab.setAttribute('aria-selected', 'true');
+      tab.classList.remove('opacity-75');
+      const activeArrow = tab.querySelector('.doc-tab-arrow');
+      const activeTitle = tab.querySelector('.doc-tab-title');
+      if (activeArrow) {
+        activeArrow.classList.remove('text-[#5A7184]', 'opacity-0');
+        activeArrow.classList.add('text-[#009EE3]');
+      }
+      if (activeTitle) {
+        activeTitle.classList.remove('text-[#3F5568]');
+        activeTitle.classList.add('text-[#122B3F]');
+      }
+
+      if (badgeEl) badgeEl.textContent = tab.getAttribute('data-badge') || '';
+      if (titleEl) titleEl.textContent = tab.getAttribute('data-title') || '';
+      if (descEl) descEl.textContent = tab.getAttribute('data-desc') || '';
+      if (tagEl) tagEl.textContent = tab.getAttribute('data-tag') || '';
+      if (imgEl && tab.getAttribute('data-img')) {
+        imgEl.src = tab.getAttribute('data-img');
+      }
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        activateTab(idx);
+      });
     });
+
+    if (section) {
+      section.addEventListener('mouseenter', function () { isPaused = true; });
+      section.addEventListener('mouseleave', function () { isPaused = false; });
+      section.addEventListener('focusin', function () { isPaused = true; });
+      section.addEventListener('focusout', function () { isPaused = false; });
+    }
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      window.setInterval(function () {
+        if (!isPaused) {
+          activateTab((currentIndex + 1) % tabs.length);
+        }
+      }, 4800);
+    }
   })();
 </script>
