@@ -1,131 +1,157 @@
-<!-- DOBRA 4: Setores Atendidos e Cobertura Regional (#cobertura) — Azul Escuro com Opacidade Reduzida + Carrossel -->
-<section id="cobertura" class="py-20 sm:py-24 bg-[#0B2239]/82 text-white">
+<!-- DOBRA 4: Setores Atendidos e Cobertura Regional (#cobertura) — Azul Escuro Suave + Carrossel em Loop com Foco no Hover -->
+<section id="cobertura" class="py-20 sm:py-24 bg-[#0B2239]/82 text-white overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-      <div class="max-w-3xl">
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#7AD5FF] bg-white/10 border border-white/20 uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">
-          ATENDIMENTO B2B ESPECIALIZADO
-        </span>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-3.5 mb-3">
-          Soluções para o Agronegócio, Indústrias e Saúde em 6 Estados
-        </h2>
-        <p class="text-base text-[#D3E5F2]">
-          Com base operacional em <strong class="text-white">Morrinhos – GO</strong> e licença para transporte estadual e interestadual, atendemos demandas em <strong class="text-white">Goiás, Tocantins, Mato Grosso, Mato Grosso do Sul, Minas Gerais e Bahia</strong>.
-        </p>
-      </div>
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#7AD5FF] bg-white/10 border border-white/20 uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">
+        ATENDIMENTO B2B ESPECIALIZADO
+      </span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-3.5 mb-3">
+        Soluções para o Agronegócio, Indústrias e Saúde em 6 Estados
+      </h2>
+      <p class="text-base text-[#D3E5F2]">
+        Com base operacional em <strong class="text-white">Morrinhos – GO</strong> e licença para transporte estadual e interestadual, atendemos demandas em <strong class="text-white">Goiás, Tocantins, Mato Grosso, Mato Grosso do Sul, Minas Gerais e Bahia</strong>.
+      </p>
+    </div>
 
-      <!-- Controles do Carrossel -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button
-          type="button"
-          id="coveragePrevBtn"
-          aria-label="Setor anterior"
-          data-tracking="coverage-carousel-prev"
-          class="w-11 h-11 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white flex items-center justify-center transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#38B6F0] outline-none"
-        >
-          <span aria-hidden="true">&larr;</span>
-        </button>
-        <button
-          type="button"
-          id="coverageNextBtn"
-          aria-label="Próximo setor"
-          data-tracking="coverage-carousel-next"
-          class="w-11 h-11 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white flex items-center justify-center transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#38B6F0] outline-none"
-        >
-          <span aria-hidden="true">&rarr;</span>
-        </button>
+    <!-- Container do Carrossel com Botões Laterais Centralizados (como na referência) -->
+    <div class="relative">
+      <!-- Botão Lateral Esquerdo -->
+      <button
+        type="button"
+        id="coveragePrevBtn"
+        aria-label="Setor anterior"
+        data-tracking="coverage-carousel-prev"
+        class="hidden sm:flex absolute -left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/92 hover:bg-white text-[#0B2239] shadow-[0_10px_25px_-6px_rgba(0,0,0,0.45)] items-center justify-center transition hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#38B6F0] outline-none"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Botão Lateral Direito -->
+      <button
+        type="button"
+        id="coverageNextBtn"
+        aria-label="Próximo setor"
+        data-tracking="coverage-carousel-next"
+        class="hidden sm:flex absolute -right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/92 hover:bg-white text-[#0B2239] shadow-[0_10px_25px_-6px_rgba(0,0,0,0.45)] items-center justify-center transition hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#38B6F0] outline-none"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Trilha do Carrossel com Destaque no Hover (group/cards) -->
+      <div
+        id="coverageCarouselTrack"
+        class="group/cards flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none py-4 px-2 sm:px-3"
+      >
+        <article class="coverage-card snap-start shrink-0 w-[84%] sm:w-[350px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 shadow-lg transition-all duration-300 group-hover/cards:opacity-55 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.04] hover:bg-white/18 hover:border-[#52BE38]/80 hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.55)] hover:z-10 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#52BE38]/20 text-[#7CE089] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Fazendas Agrícolas e Agronegócio</h3>
+            <p class="text-sm text-[#D3E5F2] leading-relaxed">
+              Coleta de embalagens contaminadas, óleos usados, filtros, EPIs e resíduos de manutenção de maquinário agrícola.
+            </p>
+          </div>
+        </article>
+
+        <article class="coverage-card snap-start shrink-0 w-[84%] sm:w-[350px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 shadow-lg transition-all duration-300 group-hover/cards:opacity-55 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.04] hover:bg-white/18 hover:border-[#38B6F0]/80 hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.55)] hover:z-10 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#009EE3]/25 text-[#7AD5FF] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Setor Sucroenergético e Sucroalcooleiro</h3>
+            <p class="text-sm text-[#D3E5F2] leading-relaxed">
+              Transporte e destinação de resíduos industriais de usinas, oficinas de frota pesada e laboratórios de controle.
+            </p>
+          </div>
+        </article>
+
+        <article class="coverage-card snap-start shrink-0 w-[84%] sm:w-[350px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 shadow-lg transition-all duration-300 group-hover/cards:opacity-55 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.04] hover:bg-white/18 hover:border-[#52BE38]/80 hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.55)] hover:z-10 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#52BE38]/20 text-[#7CE089] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Usinas de Refino de Óleo e Químicas</h3>
+            <p class="text-sm text-[#D3E5F2] leading-relaxed">
+              Coleta segura de borras oleosas, terras filtrantes, efluentes e resíduos perigosos Classe I.
+            </p>
+          </div>
+        </article>
+
+        <article class="coverage-card snap-start shrink-0 w-[84%] sm:w-[350px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 shadow-lg transition-all duration-300 group-hover/cards:opacity-55 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.04] hover:bg-white/18 hover:border-[#38B6F0]/80 hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.55)] hover:z-10 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#009EE3]/25 text-[#7AD5FF] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4 5 5 0 0110 0 4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Fábricas de Tintas e Indústrias em Geral</h3>
+            <p class="text-sm text-[#D3E5F2] leading-relaxed">
+              Destinação de solventes, borras de tinta, lodos industriais, embalagens metálicas/plásticas e resíduos Classe I e II.
+            </p>
+          </div>
+        </article>
+
+        <article class="coverage-card snap-start shrink-0 w-[84%] sm:w-[350px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 shadow-lg transition-all duration-300 group-hover/cards:opacity-55 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.04] hover:bg-white/18 hover:border-[#52BE38]/80 hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.55)] hover:z-10 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#52BE38]/20 text-[#7CE089] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Frigoríficos e Curtumes</h3>
+            <p class="text-sm text-[#D3E5F2] leading-relaxed">
+              Escoamento de lodos de ETE, resíduos orgânicos industriais, químicos de curtimento e não recicláveis.
+            </p>
+          </div>
+        </article>
+
+        <article class="coverage-card snap-start shrink-0 w-[84%] sm:w-[350px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 shadow-lg transition-all duration-300 group-hover/cards:opacity-55 group-hover/cards:scale-[0.98] hover:!opacity-100 hover:!scale-[1.04] hover:bg-white/18 hover:border-[#38B6F0]/80 hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.55)] hover:z-10 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#009EE3]/25 text-[#7AD5FF] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Clínicas, Laboratórios e Saúde</h3>
+            <p class="text-sm text-[#D3E5F2] leading-relaxed">
+              Coleta regular e segura de resíduos infectantes, biológicos e perfurocortantes com certificação.
+            </p>
+          </div>
+        </article>
       </div>
     </div>
 
-    <!-- Trilha do Carrossel Horizontal -->
-    <div
-      id="coverageCarouselTrack"
-      class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none pb-3 -mx-4 px-4 sm:mx-0 sm:px-0"
-    >
-      <article class="snap-start shrink-0 w-[84%] sm:w-[360px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 hover:border-[#52BE38]/60 shadow-lg transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-[#52BE38]/20 text-[#7CE089] flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Fazendas Agrícolas e Agronegócio</h3>
-          <p class="text-sm text-[#D3E5F2] leading-relaxed">
-            Coleta de embalagens contaminadas, óleos usados, filtros, EPIs e resíduos de manutenção de maquinário agrícola.
-          </p>
-        </div>
-      </article>
+    <!-- Barra de Rolagem / Indicadores Inferiores -->
+    <div class="mt-6 flex flex-col items-center gap-3">
+      <!-- Barra de Progresso -->
+      <div class="w-48 sm:w-64 h-1.5 rounded-full bg-white/15 overflow-hidden" aria-hidden="true">
+        <div id="coverageProgressBar" class="h-full w-1/4 rounded-full bg-gradient-to-r from-[#38B6F0] to-[#52BE38] transition-all duration-300"></div>
+      </div>
 
-      <article class="snap-start shrink-0 w-[84%] sm:w-[360px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 hover:border-[#38B6F0]/60 shadow-lg transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-[#009EE3]/25 text-[#7AD5FF] flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Setor Sucroenergético e Sucroalcooleiro</h3>
-          <p class="text-sm text-[#D3E5F2] leading-relaxed">
-            Transporte e destinação de resíduos industriais de usinas, oficinas de frota pesada e laboratórios de controle.
-          </p>
-        </div>
-      </article>
-
-      <article class="snap-start shrink-0 w-[84%] sm:w-[360px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 hover:border-[#52BE38]/60 shadow-lg transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-[#52BE38]/20 text-[#7CE089] flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Usinas de Refino de Óleo e Químicas</h3>
-          <p class="text-sm text-[#D3E5F2] leading-relaxed">
-            Coleta segura de borras oleosas, terras filtrantes, efluentes e resíduos perigosos Classe I.
-          </p>
-        </div>
-      </article>
-
-      <article class="snap-start shrink-0 w-[84%] sm:w-[360px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 hover:border-[#38B6F0]/60 shadow-lg transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-[#009EE3]/25 text-[#7AD5FF] flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4 5 5 0 0110 0 4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Fábricas de Tintas e Indústrias em Geral</h3>
-          <p class="text-sm text-[#D3E5F2] leading-relaxed">
-            Destinação de solventes, borras de tinta, lodos industriais, embalagens metálicas/plásticas e resíduos Classe I e II.
-          </p>
-        </div>
-      </article>
-
-      <article class="snap-start shrink-0 w-[84%] sm:w-[360px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 hover:border-[#52BE38]/60 shadow-lg transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-[#52BE38]/20 text-[#7CE089] flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Frigoríficos e Curtumes</h3>
-          <p class="text-sm text-[#D3E5F2] leading-relaxed">
-            Escoamento de lodos de ETE, resíduos orgânicos industriais, químicos de curtimento e não recicláveis.
-          </p>
-        </div>
-      </article>
-
-      <article class="snap-start shrink-0 w-[84%] sm:w-[360px] bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/18 hover:border-[#38B6F0]/60 shadow-lg transition flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-[#009EE3]/25 text-[#7AD5FF] flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Clínicas, Laboratórios e Saúde</h3>
-          <p class="text-sm text-[#D3E5F2] leading-relaxed">
-            Coleta regular e segura de resíduos infectantes, biológicos e perfurocortantes com certificação.
-          </p>
-        </div>
-      </article>
+      <!-- Bolinhas Clicáveis (estilo referência) -->
+      <div id="coverageDots" class="flex items-center justify-center gap-2" role="tablist" aria-label="Navegação do carrossel de setores">
+        {[0, 1, 2, 3, 4, 5].map((idx) => (
+          <button
+            type="button"
+            data-carousel-dot={idx}
+            aria-label={`Ir para setor ${idx + 1}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class={`h-2.5 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-6 bg-[#38B6F0]' : 'w-2.5 bg-white/30 hover:bg-white/60'}`}
+          ></button>
+        ))}
+      </div>
     </div>
 
   </div>
@@ -136,15 +162,74 @@
     const track = document.getElementById('coverageCarouselTrack');
     const prevBtn = document.getElementById('coveragePrevBtn');
     const nextBtn = document.getElementById('coverageNextBtn');
+    const progressBar = document.getElementById('coverageProgressBar');
+    const dots = document.querySelectorAll('[data-carousel-dot]');
     if (!track) return;
 
-    function scrollByCard(direction) {
-      const card = track.querySelector('article');
-      const step = card ? card.offsetWidth + 20 : 380;
-      track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    const cards = Array.from(track.querySelectorAll('.coverage-card'));
+    const total = cards.length;
+    let isPaused = false;
+    let autoTimer = null;
+
+    function getStep() {
+      return cards[0] ? cards[0].offsetWidth + 20 : 370;
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', function () { scrollByCard(-1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { scrollByCard(1); });
+    function updateIndicators() {
+      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+      const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+      if (progressBar) {
+        progressBar.style.width = Math.max(16, Math.round(ratio * 100)) + '%';
+      }
+      const activeIdx = Math.min(total - 1, Math.round(track.scrollLeft / getStep()));
+      dots.forEach(function (dot, i) {
+        const isActive = i === activeIdx;
+        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        dot.className = 'h-2.5 rounded-full transition-all cursor-pointer ' +
+          (isActive ? 'w-6 bg-[#38B6F0]' : 'w-2.5 bg-white/30 hover:bg-white/60');
+      });
+    }
+
+    function goNextLoop() {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 12) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      }
+    }
+
+    function goPrevLoop() {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft <= 12) {
+        track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', goPrevLoop);
+    if (nextBtn) nextBtn.addEventListener('click', goNextLoop);
+
+    dots.forEach(function (dot, idx) {
+      dot.addEventListener('click', function () {
+        track.scrollTo({ left: idx * getStep(), behavior: 'smooth' });
+      });
+    });
+
+    track.addEventListener('scroll', updateIndicators, { passive: true });
+    track.addEventListener('mouseenter', function () { isPaused = true; });
+    track.addEventListener('mouseleave', function () { isPaused = false; });
+    track.addEventListener('touchstart', function () { isPaused = true; }, { passive: true });
+    track.addEventListener('touchend', function () { isPaused = false; }, { passive: true });
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      autoTimer = window.setInterval(function () {
+        if (!isPaused) goNextLoop();
+      }, 4200);
+    }
+
+    updateIndicators();
   })();
 </script>
