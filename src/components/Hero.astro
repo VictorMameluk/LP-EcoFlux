@@ -1,28 +1,27 @@
 ---
 import CitySelectOptions from './CitySelectOptions.astro';
 ---
-<!-- DOBRA 1: Hero Section com Efeito Parallax + Transição Orgânica para Branco Gelo -->
-<section id="heroSection" class="relative bg-[#0B3052] text-white pt-12 pb-28 lg:pt-18 lg:pb-36 overflow-hidden">
-  <!-- Camada da Imagem Hero com Parallax GPU-Accelerated -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+<!-- DOBRA 1: Hero Section com Parallax + Efeito "Respirando" + Paleta Clara EcoFlux -->
+<section id="heroSection" class="relative bg-[#0D5B8F] text-white pt-12 pb-28 lg:pt-18 lg:pb-36 overflow-hidden">
+  <!-- Camada da Imagem Hero com Parallax GPU-Accelerated + Respiração Suave -->
+  <div id="heroParallaxImg" class="hero-parallax-layer absolute -inset-y-12 inset-x-0 overflow-hidden pointer-events-none" aria-hidden="true">
     <img
-      id="heroParallaxImg"
       src="/assets/hero_frota_caminhoes.webp"
       alt="Frota de caminhões EcoFlux para coleta e transporte de resíduos"
       width="1920"
       height="1080"
       fetchpriority="high"
-      class="hero-parallax-media absolute -inset-y-12 inset-x-0 w-full h-[calc(100%+6rem)] object-cover object-center opacity-75"
+      class="hero-breathe-media w-full h-full object-cover object-center opacity-82"
     />
   </div>
 
-  <!-- Gradiente Leve e Atmosférico (Azul Institucional EcoFlux, mantendo os caminhões vivos e nítidos) -->
-  <div class="absolute inset-0 bg-gradient-to-r from-[#082B4B]/86 via-[#0B3A66]/64 to-[#0C4666]/32 pointer-events-none" aria-hidden="true"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-[#0B3052]/75 via-transparent to-[#082B4B]/30 pointer-events-none" aria-hidden="true"></div>
+  <!-- Gradiente Claro e Luminoso (Azul Claro Fluxo + Celeste, sem peso visual) -->
+  <div class="absolute inset-0 bg-gradient-to-r from-[#0D5B8F]/80 via-[#0082C3]/56 to-[#009EE3]/24 pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0D5B8F]/68 via-transparent to-[#38B6F0]/18 pointer-events-none" aria-hidden="true"></div>
 
-  <!-- Brilho sutil da paleta da marca (Verde Folha + Ciano Fluxo) -->
-  <div class="absolute -top-28 -left-24 w-96 h-96 bg-[#00A0DF]/16 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-  <div class="absolute bottom-8 right-1/3 w-80 h-80 bg-[#4FB83B]/14 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <!-- Brilho sutil da paleta da marca (Verde Claro Folha + Azul Celeste) -->
+  <div class="absolute -top-28 -left-24 w-96 h-96 bg-[#38B6F0]/22 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute bottom-8 right-1/3 w-80 h-80 bg-[#52BE38]/18 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -77,7 +76,7 @@ import CitySelectOptions from './CitySelectOptions.astro';
             target="_blank"
             rel="noopener noreferrer"
             data-tracking="cta-hero-whatsapp"
-            class="inline-flex items-center justify-center gap-3 bg-[#1E8E3E] hover:bg-[#157331] active:scale-[0.98] text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-[#082B4B]/30 text-base transition-all focus-visible:ring-2 focus-visible:ring-[#4FB83B] outline-none"
+            class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#52BE38] via-[#1E8E3E] to-[#146B2E] hover:brightness-105 active:scale-[0.98] text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-[#0D5B8F]/25 text-base transition-all focus-visible:ring-2 focus-visible:ring-[#52BE38] outline-none"
           >
             <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
@@ -104,8 +103,8 @@ import CitySelectOptions from './CitySelectOptions.astro';
 
       <!-- Coluna Direita: Simulador Rápido em Superfície Creme/Branco Gelo Luminoso -->
       <div class="lg:col-span-5">
-        <div class="bg-[#FBFBF7]/96 backdrop-blur-md rounded-2xl shadow-[0_24px_60px_-20px_rgba(8,43,75,0.45)] p-6 sm:p-8 text-[#12263A] border border-white/90 relative">
-          <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-[#1E8E3E] to-[#0066B3] text-white text-xs font-bold uppercase tracking-wider py-1.5 px-3.5 rounded-full shadow-md flex items-center gap-1.5">
+        <div class="bg-white/96 backdrop-blur-md rounded-2xl shadow-[0_24px_60px_-20px_rgba(13,91,143,0.32)] p-6 sm:p-8 text-[#122B3F] border border-[#D6E6E0] relative">
+          <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-[#52BE38] via-[#1E8E3E] to-[#009EE3] text-white text-xs font-bold uppercase tracking-wider py-1.5 px-3.5 rounded-full shadow-md flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -207,9 +206,9 @@ import CitySelectOptions from './CitySelectOptions.astro';
     </div>
   </div>
 
-  <!-- Transição Orgânica Suave da Dobra 1 (Hero) para a Dobra 2 (Branco Gelo #F7FAF8) -->
+  <!-- Transição Orgânica Suave da Dobra 1 (Hero) para a Dobra 2 (Branco Gelo #F4F9F7) -->
   <div class="absolute bottom-0 inset-x-0 pointer-events-none leading-none z-10" aria-hidden="true">
-    <svg class="w-full h-14 sm:h-20 lg:h-24 text-[#F7FAF8]" viewBox="0 0 1440 96" preserveAspectRatio="none" fill="currentColor">
+    <svg class="w-full h-14 sm:h-20 lg:h-24 text-[#F4F9F7]" viewBox="0 0 1440 96" preserveAspectRatio="none" fill="currentColor">
       <path d="M0,48 C320,104 680,8 1080,52 C1250,70 1365,64 1440,44 L1440,96 L0,96 Z" />
     </svg>
   </div>

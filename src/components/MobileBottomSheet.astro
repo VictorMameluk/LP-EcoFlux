@@ -1,0 +1,109 @@
+<!-- BOTTOM SHEET MOBILE: Ações Rápidas EcoFlux -->
+<div class="sm:hidden">
+  <!-- Gatilho flutuante discreto à esquerda no mobile -->
+  <button
+    type="button"
+    id="mobileBottomSheetTrigger"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="mobileBottomSheet"
+    data-tracking="bottom-sheet-open"
+    class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 bg-white/95 backdrop-blur-md text-[#122B3F] font-bold text-xs px-4 py-3 rounded-full border border-[#D6E6E0] shadow-lg active:scale-95 transition focus-visible:ring-2 focus-visible:ring-[#009EE3] outline-none cursor-pointer"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#52BE38]"></span>
+    <span>Ações Rápidas</span>
+    <svg class="w-4 h-4 text-[#009EE3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Overlay + Painel Deslizável -->
+  <div
+    id="mobileBottomSheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bottomSheetTitle"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 hidden items-end justify-center bg-[#122B3F]/45 backdrop-blur-xs"
+  >
+    <div
+      id="mobileBottomSheetPanel"
+      class="bottom-sheet-panel w-full max-w-lg bg-white rounded-t-3xl border-t border-[#D6E6E0] shadow-2xl px-5 pt-3 pb-7 space-y-4"
+    >
+      <!-- Handle de Arraste -->
+      <div id="bottomSheetHandle" class="flex justify-center py-1 cursor-grab active:cursor-grabbing">
+        <span class="w-12 h-1.5 rounded-full bg-[#D6E6E0]" aria-hidden="true"></span>
+      </div>
+
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EBF7EE] text-[#146B2E]">
+            Atendimento EcoFlux
+          </span>
+          <h2 id="bottomSheetTitle" class="text-lg font-extrabold text-[#122B3F] mt-1">
+            Como podemos ajudar?
+          </h2>
+        </div>
+        <button
+          type="button"
+          id="mobileBottomSheetClose"
+          aria-label="Fechar menu de ações rápidas"
+          data-tracking="bottom-sheet-close"
+          class="w-9 h-9 rounded-full bg-[#F4F9F7] border border-[#D6E6E0] text-[#3F5568] flex items-center justify-center active:scale-95 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2.5">
+        <a
+          href="https://wa.me/5562982875940?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20EcoFlux%20e%20gostaria%20de%20solicitar%20uma%20cota%C3%A7%C3%A3o%20r%C3%A1pida."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-tracking="bottom-sheet-whatsapp"
+          class="flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#52BE38] via-[#1E8E3E] to-[#146B2E] text-white font-bold text-sm shadow-md active:scale-[0.99] transition"
+        >
+          <span>Falar Agora no WhatsApp</span>
+          <span class="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full">Rápido</span>
+        </a>
+
+        <a
+          href="#cotacao-rapida"
+          data-bottom-sheet-dismiss
+          data-tracking="bottom-sheet-simulador"
+          class="flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-[#EDF6FC] border border-[#38B6F0]/40 text-[#0066B3] font-bold text-sm active:scale-[0.99] transition"
+        >
+          <span>Simular Cotação Online</span>
+          <svg class="w-4 h-4 text-[#009EE3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <a
+          href="mailto:comercial@ecoflux.net.br?subject=Solicita%C3%A7%C3%A3o%20de%20Proposta%20-%20EcoFlux"
+          data-email-trigger="true"
+          data-bottom-sheet-dismiss
+          data-tracking="bottom-sheet-email"
+          class="flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-[#F4F9F7] border border-[#D6E6E0] text-[#122B3F] font-semibold text-sm active:scale-[0.99] transition"
+        >
+          <span>Enviar E-mail Comercial</span>
+          <span class="text-xs text-[#5A7184]">comercial@ecoflux.net.br</span>
+        </a>
+
+        <a
+          href="#servicos"
+          data-bottom-sheet-dismiss
+          data-tracking="bottom-sheet-servicos"
+          class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white border border-[#D6E6E0] text-[#3F5568] font-semibold text-sm active:scale-[0.99] transition"
+        >
+          <span>Ver Tipos de Resíduos Atendidos</span>
+          <svg class="w-4 h-4 text-[#1E8E3E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

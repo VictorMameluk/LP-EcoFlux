@@ -2,30 +2,31 @@
 @source "../../public/js/ecoflux-consent.js";
 
 @theme {
-  /* Paleta Oficial Extraída da Logo EcoFlux (Verde Folha + Azul Fluxo) */
+  /* Paleta EcoFlux Light Extraída do Ícone (Folha Verde Claro/Escuro + Seta Azul Claro) */
   --color-eco-green: #1E8E3E;
-  --color-eco-green-dark: #157331;
-  --color-eco-green-light: #4FB83B;
-  --color-eco-green-soft: #E8F6EC;
+  --color-eco-green-dark: #146B2E;
+  --color-eco-green-light: #52BE38;
+  --color-eco-green-soft: #EBF7EE;
 
-  --color-eco-blue: #0066B3;
-  --color-eco-blue-dark: #004E8C;
-  --color-eco-blue-deep: #0B3A66;
-  --color-eco-cyan: #00A0DF;
-  --color-eco-blue-soft: #E8F4FC;
+  --color-eco-blue: #009EE3;
+  --color-eco-blue-light: #38B6F0;
+  --color-eco-blue-dark: #0066B3;
+  --color-eco-blue-deep: #0D5B8F;
+  --color-eco-cyan: #009EE3;
+  --color-eco-blue-soft: #EDF6FC;
 
-  /* Fundos Leves: Branco Gelo, Creme Orgânico e Névoas Suaves */
-  --color-eco-ice: #F7FAF8;
-  --color-eco-cream: #FBFBF7;
-  --color-eco-mist: #EDF5F1;
-  --color-eco-sky: #EFF6FB;
+  /* Fundos Leves: Branco Puro, Branco Gelo, Azul Gelo e Verde Névoa */
+  --color-eco-ice: #F4F9F7;
+  --color-eco-cream: #FFFFFF;
+  --color-eco-mist: #EBF7EE;
+  --color-eco-sky: #EDF6FC;
   --color-eco-surface: #FFFFFF;
 
   /* Tipografia & Bordas Suaves (Sem preto pesado) */
-  --color-eco-ink: #12263A;
-  --color-eco-body: #3E5263;
-  --color-eco-muted: #5E7282;
-  --color-eco-border: #DCE7E2;
+  --color-eco-ink: #122B3F;
+  --color-eco-body: #3F5568;
+  --color-eco-muted: #5A7184;
+  --color-eco-border: #D6E6E0;
 }
 
 @layer base {
@@ -39,23 +40,69 @@
   body {
     background-color: var(--color-eco-ice);
     color: var(--color-eco-body);
+    overscroll-behavior-y: contain;
   }
 }
 
-/* Efeito Parallax GPU-composited na Dobra 1 (Hero) */
-.hero-parallax-media {
-  transform: translate3d(0, var(--hero-parallax-y, 0px), 0) scale(1.14);
+/* Camada externa de Parallax GPU-composited na Dobra 1 (Hero) */
+.hero-parallax-layer {
+  transform: translate3d(0, var(--hero-parallax-y, 0px), 0);
   will-change: transform;
-  transition: transform 0.06s linear;
+  transition: transform 0.08s linear;
+}
+
+/* Efeito "Respirando" contínuo e sutil na imagem da Dobra 1 */
+@keyframes heroBreathe {
+  0%, 100% {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.15) translate3d(0, -6px, 0);
+  }
+}
+
+.hero-breathe-media {
+  animation: heroBreathe 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pull to Refresh (Mobile) */
+#pullToRefreshIndicator {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+@keyframes ptrSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ptr-spinning {
+  animation: ptrSpin 0.8s linear infinite;
+}
+
+/* Bottom Sheet Mobile */
+.bottom-sheet-panel {
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bottom-sheet-open .bottom-sheet-panel {
+  transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-parallax-media {
+  .hero-parallax-layer,
+  .hero-breathe-media {
     transform: none !important;
+    animation: none !important;
     will-change: auto;
   }
   .whatsapp-pulse {
     animation: none !important;
+  }
+  .bottom-sheet-panel {
+    transition: none !important;
   }
 }
 

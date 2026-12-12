@@ -415,5 +415,204 @@
         });
       }
     })();
+
+    // 9. Pull to Refresh (Mobile — gesto suave no topo da página)
+    (function setupPullToRefresh() {
+      const indicator = document.getElementById('pullToRefreshIndicator');
+      const ptrIcon = document.getElementById('ptrIcon');
+      const ptrText = document.getElementById('ptrText');
+      if (!indicator || !('ontouchstart' in window)) return;
+
+      let startY = 0;
+      let pulling = false;
+      let pullDistance = 0;
+      const THRESHOLD = 74;
+
+      window.addEventListener('touchstart', function (e) {
+        if (window.scrollY > 0 || e.touches.length !== 1) return;
+        startY = e.touches[0].clientY;
+        pulling = true;
+        pullDistance = 0;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function (e) {
+        if (!pulling || window.scrollY > 0) return;
+        const delta = e.touches[0].clientY - startY;
+        if (delta <= 0) {
+          pullDistance = 0;
+          indicator.style.opacity = '0';
+          indicator.style.transform = 'translate(-50%, -64px)';
+          return;
+        }
+        pullDistance = Math.min(delta * 0.55, 110);
+        const progress = Math.min(pullDistance / THRESHOLD, 1);
+        indicator.style.opacity = String(progress);
+        indicator.style.transform = 'translate(-50%, ' + Math.round(-40 + progress * 56) + 'px)';
+        if (ptrIcon) ptrIcon.style.transform = 'rotate(' + Math.round(progress * 180) + 'deg)';
+        if (ptrText) ptrText.textContent = pullDistance >= THRESHOLD ? 'Solte para atualizar' : 'Puxe para atualizar';
+      }, { passive: true });
+
+      window.addEventListener('touchend', function () {
+        if (!pulling) return;
+        pulling = false;
+        if (pullDistance >= THRESHOLD) {
+          if (ptrText) ptrText.textContent = 'Atualizando...';
+          if (ptrIcon) ptrIcon.classList.add('ptr-spinning');
+          pushTracking({
+            event: 'pull_to_refresh',
+            event_category: 'navigation',
+            event_action: 'refresh',
+            event_label: 'mobile_pull_to_refresh'
+          });
+          window.setTimeout(function () {
+            window.location.reload();
+          }, 320);
+        } else {
+          indicator.style.opacity = '0';
+          indicator.style.transform = 'translate(-50%, -64px)';
+        }
+      }, { passive: true });
+    })();
+
+    // 10. Bottom Sheet Mobile (Ações Rápidas)
+    const bottomSheetController = (function setupBottomSheet() {
+      const trigger = document.getElementById('mobileBottomSheetTrigger');
+      const sheet = document.getElementById('mobileBottomSheet');
+      const panel = document.getElementById('mobileBottomSheetPanel');
+      const closeBtn = document.getElementById('mobileBottomSheetClose');
+      const handle = document.getElementById('bottomSheetHandle');
+      if (!sheet || !panel) return { open: function () {}, close: function () {} };
+
+      function openSheet() {
+        sheet.classList.remove('hidden');
+        sheet.classList.add('flex');
+        sheet.setAttribute('aria-hidden', 'false');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        window.requestAnimationFrame(function () {
+          sheet.classList.add('bottom-sheet-open');
+        });
+      }
+
+      function closeSheet() {
+        sheet.classList.remove('bottom-sheet-open');
+        sheet.setAttribute('aria-hidden', 'true');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        window.setTimeout(function () {
+          sheet.classList.add('hidden');
+          sheet.classList.remove('flex');
+          panel.style.transform = '';
+        }, 240);
+      }
+
+      if (trigger) trigger.addEventListener('click', openSheet);
+      if (closeBtn) closeBtn.addEventListener('click', closeSheet);
+      sheet.addEventListener('click', function (e) {
+        if (e.target === sheet) closeSheet();
+      });
+      sheet.querySelectorAll('[data-bottom-sheet-dismiss]').forEach(function (el) {
+        el.addEventListener('click', closeSheet);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !sheet.classList.contains('hidden')) closeSheet();
+      });
+
+      // Arraste para baixo no handle para fechar
+      if (handle) {
+        let dragStartY = 0;
+        let dragDelta = 0;
+        handle.addEventListener('touchstart', function (e) {
+          dragStartY = e.touches[0].clientY;
+          dragDelta = 0;
+        }, { passive: true });
+        handle.addEventListener('touchmove', function (e) {
+          dragDelta = Math.max(0, e.touches[0].clientY - dragStartY);
+          panel.style.transform = 'translate3d(0, ' + dragDelta + 'px, 0)';
+        }, { passive: true });
+        handle.addEventListener('touchend', function () {
+          if (dragDelta > 70) {
+            closeSheet();
+          } else {
+            panel.style.transform = '';
+          }
+        }, { passive: true });
+      }
+
+      return { open: openSheet, close: closeSheet };
+    })();
+
+    // 11. Deep Link via Query Params (?servico=, ?acao=cotacao, ?contato=email, ?menu=acoes)
+    (function setupDeepLinks() {
+      const params = new URLSearchParams(window.location.search);
+      if (!params || Array.from(params.keys()).length === 0) return;
+
+      const servico = (params.get('servico') || '').toLowerCase();
+      const acao = (params.get('acao') || '').toLowerCase();
+      const contato = (params.get('contato') || '').toLowerCase();
+      const menu = (params.get('menu') || '').toLowerCase();
+
+      const wasteMap = {
+        'classe-1': 'Resíduos Perigosos (Classe I)',
+        'classe1': 'Resíduos Perigosos (Classe I)',
+        'infectantes': 'Resíduos Infectantes / Saúde (RSS)',
+        'rss': 'Resíduos Infectantes / Saúde (RSS)',
+        'classe-2': 'Resíduos Não Perigosos (Classe II)',
+        'classe2': 'Resíduos Não Perigosos (Classe II)'
+      };
+
+      if (servico && wasteMap[servico]) {
+        const targetLabel = wasteMap[servico];
+        document.querySelectorAll('select[name="wasteType"]').forEach(function (selectEl) {
+          Array.from(selectEl.options).forEach(function (opt) {
+            if (opt.value.toLowerCase().indexOf(servico.replace('-', ' ')) !== -1 || opt.textContent.indexOf(targetLabel.split(' ')[1]) !== -1) {
+              selectEl.value = opt.value;
+            }
+          });
+        });
+        const servicesEl = document.getElementById('servicos');
+        if (servicesEl) servicesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        pushTracking({
+          event: 'deep_link_resolved',
+          event_category: 'navigation',
+          event_action: 'deep_link',
+          event_label: 'servico_' + servico
+        });
+      }
+
+      if (acao === 'cotacao' || acao === 'simulador') {
+        const quoteEl = document.getElementById('cotacao-rapida');
+        if (quoteEl) {
+          quoteEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const firstField = quoteEl.querySelector('select, input');
+          if (firstField) window.setTimeout(function () { firstField.focus(); }, 450);
+        }
+        pushTracking({
+          event: 'deep_link_resolved',
+          event_category: 'navigation',
+          event_action: 'deep_link',
+          event_label: 'acao_cotacao'
+        });
+      }
+
+      if (contato === 'email') {
+        const emailTrigger = document.querySelector('[data-email-trigger="true"]');
+        if (emailTrigger) emailTrigger.click();
+        pushTracking({
+          event: 'deep_link_resolved',
+          event_category: 'navigation',
+          event_action: 'deep_link',
+          event_label: 'contato_email'
+        });
+      }
+
+      if (menu === 'acoes' || menu === 'sheet') {
+        bottomSheetController.open();
+        pushTracking({
+          event: 'deep_link_resolved',
+          event_category: 'navigation',
+          event_action: 'deep_link',
+          event_label: 'menu_acoes'
+        });
+      }
+    })();
   })();
 </script>
