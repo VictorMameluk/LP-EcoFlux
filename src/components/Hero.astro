@@ -1,13 +1,29 @@
-<!-- DOBRA 1: Hero Centralizado + Faixa Bento 4 Cards (Estrutura Fleet Telematics na Paleta EcoFlux Light) -->
-<section id="heroSection" class="relative bg-gradient-to-b from-white via-[#F4F9F7] to-[#EDF6FC] pt-14 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
-  <!-- Brilhos sutis de fundo na paleta da marca -->
-  <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[320px] bg-[#38B6F0]/12 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+<!-- DOBRA 1: Hero Centralizado com Imagem Transparente ao Fundo (Parallax + Efeito "Respirando") e Transição Suave -->
+<section id="heroSection" class="relative bg-gradient-to-b from-white via-[#F4F9F7] to-[#EDF6FC] pt-18 pb-28 sm:pt-24 sm:pb-36 overflow-hidden">
+  <!-- Camada da Imagem Hero Transparente ao Fundo com Parallax + Respiração Suave -->
+  <div id="heroParallaxImg" class="hero-parallax-layer absolute -inset-y-12 inset-x-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <img
+      src="/assets/hero_frota_caminhoes.webp"
+      alt="Frota de caminhões EcoFlux para coleta e transporte de resíduos"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      class="hero-breathe-media w-full h-full object-cover object-center opacity-[0.18]"
+    />
+  </div>
+
+  <!-- Véu luminoso suave para manter leitura cristalina e leveza na paleta EcoFlux Light -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.68) 0%, rgba(244,249,247,0.72) 55%, rgba(237,246,252,0.88) 100%);"
+    aria-hidden="true"
+  ></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
     <!-- Bloco Centralizado (Eyebrow + H1 + Subtítulo + Dual CTAs) -->
     <div class="max-w-4xl mx-auto text-center space-y-6">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF7EE] border border-[#CCEAD4] text-[#146B2E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em]">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-xs border border-[#CCEAD4] text-[#146B2E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] shadow-2xs">
         <span class="w-1.5 h-1.5 rounded-full bg-[#52BE38]"></span>
         COLETA, TRANSPORTE E DESTINAÇÃO DE RESÍDUOS CERTIFICADOS
       </div>
@@ -21,7 +37,7 @@
       </p>
 
       <!-- Dual CTAs Centralizados -->
-      <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+      <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
         <a
           href="https://wa.me/5562982875940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20um%20especialista%20sobre%20coleta%20de%20res%C3%ADduos."
           target="_blank"
@@ -38,7 +54,7 @@
         <a
           href="#cotacao-rapida"
           data-tracking="cta-hero-residuos"
-          class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#EDF6FC] active:scale-[0.98] text-[#122B3F] font-semibold px-6 py-4 rounded-xl border border-[#D6E6E0] shadow-xs transition-all text-sm sm:text-base focus-visible:ring-2 focus-visible:ring-[#009EE3] outline-none"
+          class="inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-white active:scale-[0.98] text-[#122B3F] font-semibold px-6 py-4 rounded-xl border border-[#D6E6E0] shadow-xs transition-all text-sm sm:text-base focus-visible:ring-2 focus-visible:ring-[#009EE3] outline-none"
         >
           <span>Simular Cotação Online</span>
           <span aria-hidden="true">&rarr;</span>
@@ -50,105 +66,12 @@
       </p>
     </div>
 
-    <!-- Faixa Bento de 4 Cards Escuros (Estilo Fleet Telematics: Preto / Azul Escuro Profundo) -->
-    <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-
-      <!-- Card 1: Foto Frota somente com Efeito "Respirando" (Sem Parallax) -->
-      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] min-h-[280px] shadow-[0_20px_44px_-18px_rgba(10,15,22,0.5)] border border-[#1C2A3A] flex flex-col justify-end p-5">
-        <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <img
-            src="/assets/hero_frota_caminhoes.webp"
-            alt="Frota de caminhões EcoFlux para coleta e transporte de resíduos"
-            width="1920"
-            height="1080"
-            fetchpriority="high"
-            class="hero-breathe-media w-full h-full object-cover object-center opacity-70"
-          />
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16] via-[#0A0F16]/45 to-transparent pointer-events-none" aria-hidden="true"></div>
-        <p class="relative z-10 text-xs sm:text-sm text-[#B8C7D4] leading-relaxed">
-          <strong class="text-white font-semibold">Atendimento Objetivo.</strong> Resíduos Perigosos (Classe I), Não Perigosos (Classe II) e Infectantes.
-        </p>
-      </article>
-
-      <!-- Card 2: Mini Painel Operacional Dark (MTR & CDF) -->
-      <article class="rounded-2xl bg-[#0B1522] p-5 shadow-[0_20px_44px_-18px_rgba(10,15,22,0.5)] border border-[#1C2A3A] flex flex-col justify-between gap-4 min-h-[280px] text-white">
-        <div class="space-y-1.5">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#38B6F0]">CONFORMIDADE DIGITAL</span>
-          <h2 class="text-base font-bold text-white leading-snug">
-            Rastreabilidade completa do pátio ao receptor final.
-          </h2>
-        </div>
-
-        <div class="space-y-2 text-xs">
-          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.06] border border-white/10">
-            <span class="font-semibold text-white">Manifesto (MTR)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#52BE38]/20 text-[#7CE089]">Emitido</span>
-          </div>
-          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.06] border border-white/10">
-            <span class="font-semibold text-white">Transporte Licenciado</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#009EE3]/25 text-[#7AD5FF]">Ativo</span>
-          </div>
-          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.06] border border-white/10">
-            <span class="font-semibold text-white">Certificado (CDF)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#52BE38]/20 text-[#7CE089]">Garantido</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 3: Foto Operação Dark com Pill Glassmorphism -->
-      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] min-h-[280px] shadow-[0_20px_44px_-18px_rgba(10,15,22,0.5)] border border-[#1C2A3A] flex flex-col items-center justify-between p-5 text-center">
-        <img
-          src="/assets/card_residuos_classe2.webp"
-          alt="Caminhão Roll-on Roll-off EcoFlux em operação"
-          width="800"
-          height="450"
-          loading="lazy"
-          decoding="async"
-          class="absolute inset-0 w-full h-full object-cover object-center opacity-60 group-hover:scale-105 transition-transform duration-500"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16] via-[#0A0F16]/40 to-[#0A0F16]/25 pointer-events-none" aria-hidden="true"></div>
-        <div class="relative z-10 w-full flex justify-start">
-          <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-white">
-            100% REGULARIZADO
-          </span>
-        </div>
-        <a
-          href="#servicos"
-          data-tracking="bento-ver-residuos"
-          class="relative z-10 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/18 hover:bg-white/28 backdrop-blur-md border border-white/35 text-white text-xs font-bold shadow-lg transition"
-        >
-          <span>Ver Tipos de Resíduos</span>
-          <span aria-hidden="true">&darr;</span>
-        </a>
-        <p class="relative z-10 text-xs text-[#B8C7D4]">
-          Licenças municipal, estadual e interestadual vigentes.
-        </p>
-      </article>
-
-      <!-- Card 4: Cobertura Interestadual + Segurança Jurídica -->
-      <article class="rounded-2xl bg-[#0B1522] text-white p-5 shadow-[0_20px_44px_-18px_rgba(10,15,22,0.5)] border border-[#1C2A3A] flex flex-col justify-between gap-4 min-h-[280px]">
-        <div class="flex items-center justify-between">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#38B6F0]">COBERTURA INTERESTADUAL</span>
-          <span class="w-2 h-2 rounded-full bg-[#52BE38] shadow-[0_0_8px_#52BE38]"></span>
-        </div>
-        <div class="space-y-2">
-          <p class="text-sm sm:text-base font-bold leading-snug text-white">
-            Segurança jurídica para indústrias, agronegócio e saúde.
-          </p>
-          <p class="text-xs text-[#9FB7C9] leading-relaxed">
-            Base operacional em Morrinhos–GO com rotas licenciadas em 6 estados.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-1.5 pt-1">
-          {['GO', 'TO', 'MT', 'MS', 'MG', 'BA'].map((uf) => (
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[#EBF7EE]">
-              {uf}
-            </span>
-          ))}
-        </div>
-      </article>
-
-    </div>
   </div>
+
+  <!-- Transição Ultra Suave (Fade Contínuo) para a Dobra 2 (#EDF6FC) -->
+  <div
+    class="absolute bottom-0 inset-x-0 h-32 sm:h-44 pointer-events-none z-10"
+    style="background: linear-gradient(180deg, rgba(237, 246, 252, 0) 0%, rgba(237, 246, 252, 0.72) 58%, #EDF6FC 100%);"
+    aria-hidden="true"
+  ></div>
 </section>
