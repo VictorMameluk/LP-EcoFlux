@@ -1,11 +1,50 @@
-<!-- BOTÃO FLUTUANTE DE WHATSAPP -->
-<aside aria-label="Atendimento rápido via WhatsApp">
+<!-- BOTÃO FLUTUANTE DE WHATSAPP + BALÃO DE BOAS-VINDAS -->
+<aside aria-label="Atendimento rápido via WhatsApp" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
+  <!-- Balão de Mensagem -->
+  <div
+    id="whatsappSpeechBubble"
+    class="relative max-w-[235px] sm:max-w-[260px] bg-white text-[#122B3F] rounded-2xl rounded-br-sm px-4 py-3 shadow-[0_14px_34px_-10px_rgba(18,43,63,0.32)] border border-[#D6E6E0] transition-all duration-300"
+  >
+    <button
+      type="button"
+      id="closeWhatsappBubble"
+      aria-label="Fechar aviso do WhatsApp"
+      class="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-white border border-[#D6E6E0] text-[#5A7184] hover:text-[#122B3F] shadow-xs flex items-center justify-center text-xs font-bold cursor-pointer transition"
+    >
+      &times;
+    </button>
+
+    <a
+      href="https://wa.me/5562982875940?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20EcoFlux%20e%20gostaria%20de%20atendimento%20para%20coleta%20de%20res%C3%ADduos."
+      target="_blank"
+      rel="noopener noreferrer"
+      data-tracking="whatsapp-floating-bubble"
+      class="block group"
+    >
+      <div class="flex items-center gap-1.5 mb-1">
+        <span class="w-2 h-2 rounded-full bg-[#52BE38] animate-pulse shrink-0"></span>
+        <span class="text-[11px] font-bold text-[#146B2E] uppercase tracking-wider">Online agora</span>
+      </div>
+      <p class="text-xs sm:text-[13px] leading-snug text-[#122B3F] font-medium group-hover:text-[#0066B3] transition">
+        Olá! Estou disponível.<br />
+        <strong class="font-bold text-[#1E8E3E]">Fale comigo no WhatsApp</strong>
+      </p>
+    </a>
+
+    <!-- Pontinha do balão apontando para o ícone -->
+    <span
+      class="absolute -bottom-1.5 right-5 w-3 h-3 bg-white border-r border-b border-[#D6E6E0] rotate-45"
+      aria-hidden="true"
+    ></span>
+  </div>
+
+  <!-- Ícone Flutuante do WhatsApp -->
   <a
     href="https://wa.me/5562982875940?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20EcoFlux%20e%20gostaria%20de%20atendimento%20para%20coleta%20de%20res%C3%ADduos."
     target="_blank"
     rel="noopener noreferrer"
     data-tracking="whatsapp-floating"
-    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#1E8E3E] hover:bg-[#157331] text-white p-3.5 sm:p-4 rounded-full shadow-xl whatsapp-pulse flex items-center justify-center transition-all focus-visible:ring-4 focus-visible:ring-[#1E8E3E]/40 outline-none"
+    class="bg-[#1E8E3E] hover:bg-[#146B2E] text-white p-3.5 sm:p-4 rounded-full shadow-xl whatsapp-pulse flex items-center justify-center transition-all focus-visible:ring-4 focus-visible:ring-[#1E8E3E]/40 outline-none"
     aria-label="Falar agora com especialista pelo WhatsApp"
   >
     <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -13,3 +52,18 @@
     </svg>
   </a>
 </aside>
+
+<script is:inline>
+  (function () {
+    const bubble = document.getElementById('whatsappSpeechBubble');
+    const closeBtn = document.getElementById('closeWhatsappBubble');
+    if (!bubble || !closeBtn) return;
+
+    closeBtn.addEventListener('click', function () {
+      bubble.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      window.setTimeout(function () {
+        bubble.classList.add('hidden');
+      }, 250);
+    });
+  })();
+</script>
