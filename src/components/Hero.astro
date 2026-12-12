@@ -50,60 +50,60 @@
       </p>
     </div>
 
-    <!-- Faixa Bento de 4 Cards (Espelhando o Hero do Fleet Telematics) -->
+    <!-- Faixa Bento de 4 Cards Escuros (Estilo Fleet Telematics: Preto / Azul Escuro Profundo) -->
     <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
 
-      <!-- Card 1: Foto Frota com Parallax + Efeito "Respirando" -->
-      <article class="group relative rounded-2xl overflow-hidden bg-[#0A1622] min-h-[280px] shadow-[0_20px_44px_-18px_rgba(18,43,63,0.32)] border border-[#D6E6E0]/60 flex flex-col justify-between p-5">
-        <div id="heroParallaxImg" class="hero-parallax-layer absolute -inset-y-6 inset-x-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <!-- Card 1: Foto Frota somente com Efeito "Respirando" (Sem Parallax) -->
+      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] min-h-[280px] shadow-[0_20px_44px_-18px_rgba(10,15,22,0.5)] border border-[#1C2A3A] flex flex-col justify-between p-5">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <img
             src="/assets/hero_frota_caminhoes.webp"
             alt="Frota de caminhões EcoFlux para coleta e transporte de resíduos"
             width="1920"
             height="1080"
             fetchpriority="high"
-            class="hero-breathe-media w-full h-full object-cover object-center opacity-75"
+            class="hero-breathe-media w-full h-full object-cover object-center opacity-70"
           />
         </div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0A1622]/95 via-[#0A1622]/40 to-transparent pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16] via-[#0A0F16]/45 to-transparent pointer-events-none" aria-hidden="true"></div>
         <div class="relative z-10">
-          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white">
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-white">
             <span class="w-1.5 h-1.5 rounded-full bg-[#52BE38]"></span>
             FROTA PRÓPRIA
           </span>
         </div>
-        <p class="relative z-10 text-xs sm:text-sm text-[#CBDCE8] leading-relaxed">
+        <p class="relative z-10 text-xs sm:text-sm text-[#B8C7D4] leading-relaxed">
           <strong class="text-white font-semibold">Atendimento Objetivo.</strong> Resíduos Perigosos (Classe I), Não Perigosos (Classe II) e Infectantes.
         </p>
       </article>
 
-      <!-- Card 2: Mini Painel Operacional (MTR & CDF) -->
-      <article class="rounded-2xl bg-white p-5 shadow-[0_20px_44px_-18px_rgba(18,43,63,0.16)] border border-[#D6E6E0] flex flex-col justify-between gap-4 min-h-[280px]">
+      <!-- Card 2: Mini Painel Operacional Dark (MTR & CDF) -->
+      <article class="rounded-2xl bg-[#0B1522] p-5 shadow-[0_20px_44px_-18px_rgba(10,15,22,0.5)] border border-[#1C2A3A] flex flex-col justify-between gap-4 min-h-[280px] text-white">
         <div class="space-y-1.5">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#009EE3]">CONFORMIDADE DIGITAL</span>
-          <h2 class="text-base font-bold text-[#122B3F] leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#38B6F0]">CONFORMIDADE DIGITAL</span>
+          <h2 class="text-base font-bold text-white leading-snug">
             Rastreabilidade completa do pátio ao receptor final.
           </h2>
         </div>
 
         <div class="space-y-2 text-xs">
-          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#F4F9F7] border border-[#D6E6E0]">
-            <span class="font-semibold text-[#122B3F]">Manifesto (MTR)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EBF7EE] text-[#146B2E]">Emitido</span>
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.06] border border-white/10">
+            <span class="font-semibold text-white">Manifesto (MTR)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#52BE38]/20 text-[#7CE089]">Emitido</span>
           </div>
-          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#EDF6FC] border border-[#38B6F0]/35">
-            <span class="font-semibold text-[#122B3F]">Transporte Licenciado</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-[#0066B3]">Ativo</span>
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.06] border border-white/10">
+            <span class="font-semibold text-white">Transporte Licenciado</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#009EE3]/25 text-[#7AD5FF]">Ativo</span>
           </div>
-          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#F4F9F7] border border-[#D6E6E0]">
-            <span class="font-semibold text-[#122B3F]">Certificado (CDF)</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EBF7EE] text-[#146B2E]">Garantido</span>
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.06] border border-white/10">
+            <span class="font-semibold text-white">Certificado (CDF)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#52BE38]/20 text-[#7CE089]">Garantido</span>
           </div>
         </div>
       </article>
 
-      <!-- Card 3: Foto Operação com Pill Glassmorphism -->
-      <article class="group relative rounded-2xl overflow-hidden bg-[#0D5B8F] min-h-[280px] shadow-[0_20px_44px_-18px_rgba(13,91,143,0.34)] border border-[#D6E6E0]/60 flex flex-col items-center justify-between p-5 text-center">
+      <!-- Card 3: Foto Operação Dark com Pill Glassmorphism -->
+      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] min-h-[280px] shadow-[0_20px_44px_-18px_rgba(10,15,22,0.5)] border border-[#1C2A3A] flex flex-col items-center justify-between p-5 text-center">
         <img
           src="/assets/card_residuos_classe2.webp"
           alt="Caminhão Roll-on Roll-off EcoFlux em operação"
@@ -111,29 +111,29 @@
           height="450"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover object-center opacity-70 group-hover:scale-105 transition-transform duration-500"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-60 group-hover:scale-105 transition-transform duration-500"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0A1622]/90 via-[#0D5B8F]/35 to-transparent pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16] via-[#0A0F16]/40 to-[#0A0F16]/25 pointer-events-none" aria-hidden="true"></div>
         <div class="relative z-10 w-full flex justify-start">
-          <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white">
+          <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-white">
             100% REGULARIZADO
           </span>
         </div>
         <a
           href="#servicos"
           data-tracking="bento-ver-residuos"
-          class="relative z-10 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white text-xs font-bold shadow-lg transition"
+          class="relative z-10 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/18 hover:bg-white/28 backdrop-blur-md border border-white/35 text-white text-xs font-bold shadow-lg transition"
         >
           <span>Ver Tipos de Resíduos</span>
           <span aria-hidden="true">&darr;</span>
         </a>
-        <p class="relative z-10 text-xs text-[#DCEFF9]">
+        <p class="relative z-10 text-xs text-[#B8C7D4]">
           Licenças municipal, estadual e interestadual vigentes.
         </p>
       </article>
 
       <!-- Card 4: Cobertura Interestadual + Segurança Jurídica -->
-      <article class="rounded-2xl bg-[#0B1C2C] text-white p-5 shadow-[0_20px_44px_-18px_rgba(11,28,44,0.45)] border border-[#1E3A52] flex flex-col justify-between gap-4 min-h-[280px]">
+      <article class="rounded-2xl bg-[#0B1522] text-white p-5 shadow-[0_20px_44px_-18px_rgba(10,15,22,0.5)] border border-[#1C2A3A] flex flex-col justify-between gap-4 min-h-[280px]">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#38B6F0]">COBERTURA INTERESTADUAL</span>
           <span class="w-2 h-2 rounded-full bg-[#52BE38] shadow-[0_0_8px_#52BE38]"></span>
