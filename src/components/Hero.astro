@@ -206,10 +206,6 @@ import CitySelectOptions from './CitySelectOptions.astro';
     </div>
   </div>
 
-  <!-- Transição Orgânica Suave da Dobra 1 (Hero) para a Dobra 2 (Branco Gelo #F4F9F7) -->
-  <div class="absolute bottom-0 inset-x-0 pointer-events-none leading-none z-10" aria-hidden="true">
-    <svg class="w-full h-14 sm:h-20 lg:h-24 text-[#F4F9F7]" viewBox="0 0 1440 96" preserveAspectRatio="none" fill="currentColor">
-      <path d="M0,48 C320,104 680,8 1080,52 C1250,70 1365,64 1440,44 L1440,96 L0,96 Z" />
-    </svg>
-  </div>
+  <!-- Transição Ultra Suave (Fade Contínuo) da Dobra 1 (Hero) para a Dobra 2 (Branco Gelo #F4F9F7) -->
+  <div class="absolute bottom-0 inset-x-0 h-32 sm:h-40 bg-gradient-to-b from-transparent via-[#F4F9F7]/75 to-[#F4F9F7] pointer-events-none z-10" aria-hidden="true"></div>
 </section>

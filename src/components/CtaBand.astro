@@ -1,43 +1,185 @@
-<!-- BLOCO DE FECHAMENTO: Card Flutuante no Degradê Oficial EcoFlux (Transição Suave para o Rodapé Claro) -->
-<section class="py-10 sm:py-14 bg-gradient-to-b from-[#EEF5F2] to-[#E9F2EE]">
+<!-- BLOCO DE FECHAMENTO: Fale com a EcoFlux (Formulário de Contato Integrado) -->
+<section id="contato" class="py-12 sm:py-16 bg-gradient-to-b from-[#F4F9F7] via-[#EDF6FC] to-[#E9F2EE]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="rounded-3xl bg-gradient-to-r from-[#0B3A66] via-[#0066B3] to-[#1E8E3E] text-white p-8 sm:p-10 lg:p-12 shadow-[0_22px_50px_-24px_rgba(11,58,102,0.5)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+    <div class="rounded-3xl bg-gradient-to-br from-[#0D5B8F] via-[#0082C3] to-[#1E8E3E] text-white p-7 sm:p-10 lg:p-12 shadow-[0_24px_56px_-22px_rgba(13,91,143,0.42)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+      <!-- Coluna Esquerda: Chamada Institucional -->
+      <div class="lg:col-span-5 space-y-4">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full bg-white/16 border border-white/25 text-[#EBF7EE]">
+          <span class="w-2 h-2 rounded-full bg-[#52BE38]"></span>
+          Atendimento Técnico B2B
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
           Fale com a EcoFlux.
         </h2>
-        <p class="text-sm sm:text-base text-[#EAF5FC] mt-1.5">
-          Informe setor, município e tipo de resíduo para atendimento imediato.
+        <p class="text-sm sm:text-base text-[#EAF5FC] leading-relaxed">
+          Preencha os dados ao lado informando sua empresa, cidade e tipo de resíduo. Nossa equipe comercial retorna rapidamente com a melhor solução licenciada.
         </p>
+        <ul class="space-y-2 text-xs sm:text-sm text-[#EBF7EE] pt-1">
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#52BE38]"></span>
+            <span>Resposta ágil para coletas pontuais ou contratos recorrentes</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#38B6F0]"></span>
+            <span>Emissão completa de MTR e encaminhamento para CDF</span>
+          </li>
+        </ul>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3.5 w-full lg:w-auto">
-        <a
-          href="https://wa.me/5562982875940?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20EcoFlux%20e%20gostaria%20de%20solicitar%20uma%20proposta%20para%20transporte%20e%20destina%C3%A7%C3%A3o%20de%20res%C3%ADduos."
-          target="_blank"
-          rel="noopener noreferrer"
-          data-tracking="cta-footer-whatsapp"
-          class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-[#F7FAF8] active:scale-[0.98] text-[#12263A] font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-white outline-none flex-1 sm:flex-initial"
+      <!-- Coluna Direita: Formulário de Contato -->
+      <div class="lg:col-span-7">
+        <form
+          id="footerContactForm"
+          class="bg-white/96 backdrop-blur-md text-[#122B3F] rounded-2xl p-5 sm:p-7 shadow-[0_18px_40px_-18px_rgba(18,43,63,0.35)] border border-white/80 space-y-4"
+          novalidate
         >
-          <svg class="w-4 h-4 fill-[#1E8E3E] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-          </svg>
-          <span>Solicitar proposta</span>
-        </a>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact_name" class="block text-xs font-bold uppercase tracking-wider text-[#122B3F] mb-1.5">
+                Nome ou Empresa <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="contact_name"
+                name="contact_name"
+                required
+                autocomplete="organization"
+                placeholder="Ex: João Silva — Indústria XYZ"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D6E6E0] bg-white text-[#122B3F] text-sm focus:ring-2 focus:ring-[#009EE3] focus:border-[#009EE3] outline-none transition placeholder:text-[#7D92A3]"
+              />
+            </div>
 
-        <a
-          href="mailto:comercial@ecoflux.net.br?subject=Solicita%C3%A7%C3%A3o%20de%20Proposta%20-%20EcoFlux"
-          data-email-trigger="true"
-          data-tracking="cta-footer-email"
-          title="Enviar e-mail para comercial@ecoflux.net.br"
-          class="inline-flex items-center justify-center gap-2.5 bg-white/15 hover:bg-white/25 backdrop-blur-xs active:scale-[0.98] text-white font-bold text-sm px-6 py-3.5 rounded-xl border border-white/35 transition-all focus-visible:ring-2 focus-visible:ring-white outline-none flex-1 sm:flex-initial cursor-pointer"
-        >
-          <svg class="w-4 h-4 text-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          <span>Contato por e-mail</span>
-        </a>
+            <div>
+              <label for="contact_channel" class="block text-xs font-bold uppercase tracking-wider text-[#122B3F] mb-1.5">
+                WhatsApp ou E-mail <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="contact_channel"
+                name="contact_channel"
+                required
+                placeholder="(62) 99999-9999 ou nome@empresa.com"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D6E6E0] bg-white text-[#122B3F] text-sm focus:ring-2 focus:ring-[#009EE3] focus:border-[#009EE3] outline-none transition placeholder:text-[#7D92A3]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact_message" class="block text-xs font-bold uppercase tracking-wider text-[#122B3F] mb-1.5">
+              Setor, Município e Tipo de Resíduo <span class="text-red-600">*</span>
+            </label>
+            <textarea
+              id="contact_message"
+              name="contact_message"
+              rows="3"
+              required
+              placeholder="Ex: Coleta mensal de resíduos Classe I em Goiânia-GO, volume aproximado de 8 tambores..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#D6E6E0] bg-white text-[#122B3F] text-sm focus:ring-2 focus:ring-[#009EE3] focus:border-[#009EE3] outline-none transition resize-y placeholder:text-[#7D92A3]"
+            ></textarea>
+          </div>
+
+          <!-- Mensagens de Validação e Status -->
+          <div id="contactFormError" class="hidden text-xs text-red-700 bg-red-50 p-3 rounded-xl border border-red-200" role="alert" aria-live="polite">
+            Por favor, preencha nome/empresa, WhatsApp ou e-mail e os detalhes da sua necessidade.
+          </div>
+          <div id="contactFormSuccess" class="hidden text-xs text-[#146B2E] bg-[#EBF7EE] p-3 rounded-xl border border-[#BEE3C9] font-medium" role="status" aria-live="polite">
+            Mensagem preparada com sucesso! Abrindo atendimento com nossa equipe técnica...
+          </div>
+
+          <button
+            type="submit"
+            id="contactFormSubmitBtn"
+            data-tracking="lead-form-contact-submit"
+            class="w-full bg-gradient-to-r from-[#52BE38] via-[#1E8E3E] to-[#146B2E] hover:brightness-105 active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm sm:text-base focus-visible:ring-2 focus-visible:ring-[#52BE38] outline-none cursor-pointer disabled:opacity-75 disabled:cursor-wait"
+          >
+            <svg class="contact-btn-spinner hidden w-5 h-5 animate-spin shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+            </svg>
+            <span class="contact-btn-label">Enviar Mensagem para a EcoFlux</span>
+          </button>
+        </form>
       </div>
+
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('footerContactForm');
+    if (!form) return;
+
+    const nameEl = document.getElementById('contact_name');
+    const channelEl = document.getElementById('contact_channel');
+    const messageEl = document.getElementById('contact_message');
+    const errorBox = document.getElementById('contactFormError');
+    const successBox = document.getElementById('contactFormSuccess');
+    const submitBtn = document.getElementById('contactFormSubmitBtn');
+    const spinner = submitBtn ? submitBtn.querySelector('.contact-btn-spinner') : null;
+    const label = submitBtn ? submitBtn.querySelector('.contact-btn-label') : null;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (errorBox) errorBox.classList.add('hidden');
+      if (successBox) successBox.classList.add('hidden');
+
+      const name = (nameEl && nameEl.value ? nameEl.value : '').trim();
+      const channel = (channelEl && channelEl.value ? channelEl.value : '').trim();
+      const message = (messageEl && messageEl.value ? messageEl.value : '').trim();
+
+      if (!name || !channel || !message) {
+        if (errorBox) errorBox.classList.remove('hidden');
+        if (!name && nameEl) nameEl.focus();
+        else if (!channel && channelEl) channelEl.focus();
+        else if (messageEl) messageEl.focus();
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (spinner) spinner.classList.remove('hidden');
+      if (label) label.textContent = 'Enviando solicitação...';
+
+      const fullText =
+        'Olá, EcoFlux! Vim pelo formulário de contato do site.\n' +
+        '• Nome/Empresa: ' + name + '\n' +
+        '• Contato: ' + channel + '\n' +
+        '• Mensagem: ' + message;
+
+      const whatsappUrl = 'https://wa.me/5562982875940?text=' + encodeURIComponent(fullText);
+
+      if (typeof window.pushTracking === 'function') {
+        window.pushTracking({
+          event: 'lead_generated',
+          event_category: 'lead_generation',
+          event_action: 'submit',
+          event_label: 'footer_contact_form'
+        });
+      }
+
+      window.setTimeout(function () {
+        if (successBox) successBox.classList.remove('hidden');
+        if (submitBtn) submitBtn.disabled = false;
+        if (spinner) spinner.classList.add('hidden');
+        if (label) label.textContent = 'Enviar Mensagem para a EcoFlux';
+
+        const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        try {
+          window.sessionStorage.setItem('ecoflux_last_quote', JSON.stringify({
+            formId: 'footer_contact_form',
+            waste: message,
+            volume: channel,
+            location: name,
+            docs: 'Atendimento via formulário de contato',
+            messageText: fullText,
+            whatsappUrl: whatsappUrl,
+            popupBlocked: !popup
+          }));
+        } catch (_) {}
+
+        window.location.href = '/obrigado.html';
+      }, 380);
+    });
+  })();
+</script>
