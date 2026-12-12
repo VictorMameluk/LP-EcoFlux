@@ -7,6 +7,7 @@ export default defineConfig({
   outDir: './dist',
   build: {
     format: 'file',
+    inlineStylesheets: 'always',
   },
   vite: {
     plugins: [tailwindcss()],

@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import globalCssUrl from '../styles/global.css?url';
 
 interface Props {
   title: string;
@@ -71,6 +71,9 @@ const {
   <meta name="twitter:description" content={ogDescription} />
   <meta name="twitter:image" content="https://ecoflux.net.br/assets/og_ecoflux_share.jpg" />
   <meta name="twitter:image:alt" content="EcoFlux Soluções e Logística - Coleta e Transporte de Resíduos" />
+
+  <!-- CSS Principal (Tailwind v4 + Paleta EcoFlux Light) -->
+  <link rel="stylesheet" href={globalCssUrl} />
 
   <!-- Core Web Vitals: Preload do Elemento LCP Real (Frota de Caminhões Hero) -->
   {preloadHero && (
