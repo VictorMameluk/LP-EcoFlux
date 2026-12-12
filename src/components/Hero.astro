@@ -1,215 +1,160 @@
----
-import CitySelectOptions from './CitySelectOptions.astro';
----
-<!-- DOBRA 1: Hero Section com Parallax + Efeito "Respirando" + Paleta Clara EcoFlux -->
-<section id="heroSection" class="relative bg-[#0D5B8F] text-white pt-12 pb-28 lg:pt-18 lg:pb-36 overflow-hidden">
-  <!-- Camada da Imagem Hero com Parallax GPU-Accelerated + Respiração Suave -->
-  <div id="heroParallaxImg" class="hero-parallax-layer absolute -inset-y-12 inset-x-0 overflow-hidden pointer-events-none" aria-hidden="true">
-    <img
-      src="/assets/hero_frota_caminhoes.webp"
-      alt="Frota de caminhões EcoFlux para coleta e transporte de resíduos"
-      width="1920"
-      height="1080"
-      fetchpriority="high"
-      class="hero-breathe-media w-full h-full object-cover object-center opacity-82"
-    />
-  </div>
-
-  <!-- Gradiente Claro e Luminoso (Azul Claro Fluxo + Celeste, sem peso visual) -->
-  <div class="absolute inset-0 bg-gradient-to-r from-[#0D5B8F]/80 via-[#0082C3]/56 to-[#009EE3]/24 pointer-events-none" aria-hidden="true"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-[#0D5B8F]/68 via-transparent to-[#38B6F0]/18 pointer-events-none" aria-hidden="true"></div>
-
-  <!-- Brilho sutil da paleta da marca (Verde Claro Folha + Azul Celeste) -->
-  <div class="absolute -top-28 -left-24 w-96 h-96 bg-[#38B6F0]/22 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-  <div class="absolute bottom-8 right-1/3 w-80 h-80 bg-[#52BE38]/18 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+<!-- DOBRA 1: Hero Centralizado + Faixa Bento 4 Cards (Estrutura Fleet Telematics na Paleta EcoFlux Light) -->
+<section id="heroSection" class="relative bg-gradient-to-b from-white via-[#F4F9F7] to-[#EDF6FC] pt-14 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+  <!-- Brilhos sutis de fundo na paleta da marca -->
+  <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[320px] bg-[#38B6F0]/12 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-      <!-- Coluna Esquerda: UVP, H1, Bullets e CTAs -->
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/14 backdrop-blur-md border border-white/25 text-[#E8F6EC] text-xs sm:text-sm font-semibold tracking-wide uppercase shadow-xs">
-          <span class="w-2 h-2 rounded-full bg-[#4FB83B] shadow-[0_0_8px_#4FB83B]"></span>
-          COLETA, TRANSPORTE E DESTINAÇÃO DE RESÍDUOS CERTIFICADOS
-        </div>
-
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_2px_10px_rgba(8,43,75,0.35)]">
-          Coleta e Transporte de Resíduos com <span class="text-[#7CE089]">100% de Conformidade Legal</span> e Rastreabilidade
-        </h1>
-
-        <p class="text-base sm:text-lg text-[#EAF3FA] leading-relaxed">
-          Atendemos indústrias, agronegócio, usinas, frigoríficos e clínicas. Cuidamos da coleta, do transporte licenciado, da documentação ambiental (<strong class="text-white font-semibold underline decoration-[#4FB83B]/70 underline-offset-4">MTR</strong>) e do encaminhamento a receptores finais homologados (<strong class="text-white font-semibold underline decoration-[#00A0DF]/80 underline-offset-4">CDF</strong>).
-        </p>
-
-        <!-- Bullets de Destaque Rápido -->
-        <ul class="space-y-3.5 pt-2">
-          <li class="flex items-start gap-3">
-            <span class="w-5 h-5 rounded-full bg-[#4FB83B]/25 text-[#A7F3B5] flex items-center justify-center shrink-0 mt-0.5 border border-[#4FB83B]/45" aria-hidden="true">
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-            <span class="text-sm sm:text-base text-[#F0F7F4]"><strong class="text-white">Atendimento Objetivo:</strong> Resíduos Perigosos (Classe I), Não Perigosos (Classe II) e Infectantes.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="w-5 h-5 rounded-full bg-[#4FB83B]/25 text-[#A7F3B5] flex items-center justify-center shrink-0 mt-0.5 border border-[#4FB83B]/45" aria-hidden="true">
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-            <span class="text-sm sm:text-base text-[#F0F7F4]"><strong class="text-white">100% Regularizado:</strong> Licenças de transporte municipal, estadual e interestadual vigentes.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="w-5 h-5 rounded-full bg-[#4FB83B]/25 text-[#A7F3B5] flex items-center justify-center shrink-0 mt-0.5 border border-[#4FB83B]/45" aria-hidden="true">
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-            <span class="text-sm sm:text-base text-[#F0F7F4]"><strong class="text-white">Segurança Jurídica:</strong> Emissão de MTR e garantia de Certificado de Destinação Final (CDF).</span>
-          </li>
-        </ul>
-
-        <!-- CTAs do Hero -->
-        <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-          <a
-            href="https://wa.me/5562982875940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20um%20especialista%20sobre%20coleta%20de%20res%C3%ADduos."
-            target="_blank"
-            rel="noopener noreferrer"
-            data-tracking="cta-hero-whatsapp"
-            class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#52BE38] via-[#1E8E3E] to-[#146B2E] hover:brightness-105 active:scale-[0.98] text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-[#0D5B8F]/25 text-base transition-all focus-visible:ring-2 focus-visible:ring-[#52BE38] outline-none"
-          >
-            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-            </svg>
-            <span>Falar Agora no WhatsApp</span>
-          </a>
-
-          <a
-            href="#servicos"
-            data-tracking="cta-hero-residuos"
-            class="inline-flex items-center justify-center gap-2 bg-white/14 hover:bg-white/22 backdrop-blur-md active:scale-[0.98] text-white font-semibold px-6 py-4 rounded-xl border border-white/30 transition-all text-base focus-visible:ring-2 focus-visible:ring-white/70 outline-none"
-          >
-            <span>Ver Tipos de Resíduos Atendidos</span>
-            <svg class="w-4 h-4 text-[#7CE089]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </a>
-        </div>
-
-        <p class="text-xs text-[#D3E5F2] pt-1 italic">
-          Atendimento técnico direto, sem burocracia e sem intermediários.
-        </p>
+    <!-- Bloco Centralizado (Eyebrow + H1 + Subtítulo + Dual CTAs) -->
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF7EE] border border-[#CCEAD4] text-[#146B2E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#52BE38]"></span>
+        COLETA, TRANSPORTE E DESTINAÇÃO DE RESÍDUOS CERTIFICADOS
       </div>
 
-      <!-- Coluna Direita: Simulador Rápido em Superfície Creme/Branco Gelo Luminoso -->
-      <div class="lg:col-span-5">
-        <div class="bg-white/96 backdrop-blur-md rounded-2xl shadow-[0_24px_60px_-20px_rgba(13,91,143,0.32)] p-6 sm:p-8 text-[#122B3F] border border-[#D6E6E0] relative">
-          <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-[#52BE38] via-[#1E8E3E] to-[#009EE3] text-white text-xs font-bold uppercase tracking-wider py-1.5 px-3.5 rounded-full shadow-md flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            <span>Resposta em Minutos</span>
-          </div>
+      <h1 class="text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#122B3F] leading-[1.08]">
+        Coleta e Transporte de Resíduos com <span class="text-[#009EE3]">100% de Conformidade Legal</span> e Rastreabilidade
+      </h1>
 
-          <h2 class="text-xl sm:text-2xl font-bold text-[#12263A] mb-2">
-            Simulador Rápido de Cotação
+      <p class="text-base sm:text-lg text-[#3F5568] leading-relaxed max-w-2xl mx-auto">
+        Atendemos indústrias, agronegócio, usinas, frigoríficos e clínicas. Cuidamos da coleta, do transporte licenciado, da documentação ambiental (<strong class="text-[#122B3F] font-semibold">MTR</strong>) e do encaminhamento a receptores finais homologados (<strong class="text-[#122B3F] font-semibold">CDF</strong>).
+      </p>
+
+      <!-- Dual CTAs Centralizados -->
+      <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+        <a
+          href="https://wa.me/5562982875940?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20um%20especialista%20sobre%20coleta%20de%20res%C3%ADduos."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-tracking="cta-hero-whatsapp"
+          class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#52BE38] via-[#1E8E3E] to-[#146B2E] hover:brightness-105 active:scale-[0.98] text-white font-bold px-7 py-4 rounded-xl shadow-[0_14px_30px_-8px_rgba(30,142,62,0.45)] text-sm sm:text-base transition-all focus-visible:ring-2 focus-visible:ring-[#52BE38] outline-none"
+        >
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          <span>Falar Agora no WhatsApp</span>
+        </a>
+
+        <a
+          href="#cotacao-rapida"
+          data-tracking="cta-hero-residuos"
+          class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#EDF6FC] active:scale-[0.98] text-[#122B3F] font-semibold px-6 py-4 rounded-xl border border-[#D6E6E0] shadow-xs transition-all text-sm sm:text-base focus-visible:ring-2 focus-visible:ring-[#009EE3] outline-none"
+        >
+          <span>Simular Cotação Online</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <p class="text-xs text-[#5A7184]">
+        Atendimento técnico direto, sem burocracia e sem intermediários.
+      </p>
+    </div>
+
+    <!-- Faixa Bento de 4 Cards (Espelhando o Hero do Fleet Telematics) -->
+    <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+
+      <!-- Card 1: Foto Frota com Parallax + Efeito "Respirando" -->
+      <article class="group relative rounded-2xl overflow-hidden bg-[#0A1622] min-h-[280px] shadow-[0_20px_44px_-18px_rgba(18,43,63,0.32)] border border-[#D6E6E0]/60 flex flex-col justify-between p-5">
+        <div id="heroParallaxImg" class="hero-parallax-layer absolute -inset-y-6 inset-x-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          <img
+            src="/assets/hero_frota_caminhoes.webp"
+            alt="Frota de caminhões EcoFlux para coleta e transporte de resíduos"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+            class="hero-breathe-media w-full h-full object-cover object-center opacity-75"
+          />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0A1622]/95 via-[#0A1622]/40 to-transparent pointer-events-none" aria-hidden="true"></div>
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#52BE38]"></span>
+            FROTA PRÓPRIA
+          </span>
+        </div>
+        <p class="relative z-10 text-xs sm:text-sm text-[#CBDCE8] leading-relaxed">
+          <strong class="text-white font-semibold">Atendimento Objetivo.</strong> Resíduos Perigosos (Classe I), Não Perigosos (Classe II) e Infectantes.
+        </p>
+      </article>
+
+      <!-- Card 2: Mini Painel Operacional (MTR & CDF) -->
+      <article class="rounded-2xl bg-white p-5 shadow-[0_20px_44px_-18px_rgba(18,43,63,0.16)] border border-[#D6E6E0] flex flex-col justify-between gap-4 min-h-[280px]">
+        <div class="space-y-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#009EE3]">CONFORMIDADE DIGITAL</span>
+          <h2 class="text-base font-bold text-[#122B3F] leading-snug">
+            Rastreabilidade completa do pátio ao receptor final.
           </h2>
-          <p class="text-xs sm:text-sm text-[#5E7282] mb-6">
-            Preencha os 3 campos abaixo para abrir a conversa no WhatsApp com a solicitação pronta:
-          </p>
-
-          <form id="heroSimulatorForm" class="space-y-4" novalidate>
-            <div>
-              <label for="hero_waste_type" class="block text-xs font-bold text-[#12263A] uppercase tracking-wider mb-1.5">
-                Tipo de Resíduo <span class="text-red-600">*</span>
-              </label>
-              <select
-                id="hero_waste_type"
-                name="hero_waste_type"
-                required
-                class="w-full min-h-[48px] px-3.5 py-3 rounded-xl border border-[#D4E2DC] bg-white text-[#12263A] text-sm focus:ring-2 focus:ring-[#0066B3] focus:border-[#0066B3] outline-none transition"
-              >
-                <option value="" disabled selected>Selecione o tipo de resíduo...</option>
-                <option value="Perigoso (Classe I)">Perigoso (Classe I) - Óleos, solventes, borras, químicas</option>
-                <option value="Infectante / Saúde (RSS)">Infectante / Saúde (RSS) - Clínicas, laboratórios, biológico</option>
-                <option value="Não Perigoso (Classe II)">Não Perigoso (Classe II) - Orgânicos, industriais, inertes</option>
-                <option value="Mais de um tipo / Preciso de orientação">Mais de um tipo / Preciso de orientação</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="hero_volume" class="block text-xs font-bold text-[#12263A] uppercase tracking-wider mb-1.5">
-                Volume aproximado e frequência <span class="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="hero_volume"
-                name="hero_volume"
-                required
-                placeholder="Ex: 5 toneladas, 10 tambores, coleta única..."
-                class="w-full min-h-[48px] px-3.5 py-3 rounded-xl border border-[#D4E2DC] bg-white text-[#12263A] text-sm focus:ring-2 focus:ring-[#0066B3] focus:border-[#0066B3] outline-none transition placeholder:text-[#8699A6]"
-              />
-            </div>
-
-            <div>
-              <label for="hero_location" class="block text-xs font-bold text-[#12263A] uppercase tracking-wider mb-1.5">
-                Cidade e UF da coleta <span class="text-red-600">*</span>
-              </label>
-              <select
-                id="hero_location"
-                name="hero_location"
-                required
-                class="w-full min-h-[48px] px-3.5 py-3 rounded-xl border border-[#D4E2DC] bg-white text-[#12263A] text-sm focus:ring-2 focus:ring-[#0066B3] focus:border-[#0066B3] outline-none transition"
-              >
-                <CitySelectOptions />
-              </select>
-            </div>
-
-            <div class="flex items-start gap-2.5 pt-1">
-              <input
-                type="checkbox"
-                id="hero_docs"
-                name="hero_docs"
-                checked
-                class="mt-1 h-4 w-4 rounded border-[#CBD8D2] text-[#1E8E3E] focus:ring-[#1E8E3E] bg-white"
-              />
-              <label for="hero_docs" class="text-xs text-[#3E5263] select-none">
-                Incluir gerenciamento documental (Emissão de MTR e encaminhamento para CDF)
-              </label>
-            </div>
-
-            <div id="heroFormError" class="hidden text-xs text-red-700 bg-red-50 p-3 rounded-lg border border-red-200" role="alert" aria-live="polite">
-              Por favor, preencha todos os campos obrigatórios para simular a cotação.
-            </div>
-            <div id="heroFormSuccess" class="hidden text-xs text-[#157331] bg-[#E8F6EC] p-3 rounded-lg border border-[#BEE3C9] font-medium" role="status" aria-live="polite">
-              Redirecionando para o WhatsApp com sua solicitação pronta...
-            </div>
-
-            <button
-              type="submit"
-              data-tracking="lead-form-hero-submit"
-              class="w-full bg-[#1E8E3E] hover:bg-[#157331] active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-md hover:shadow-[#1E8E3E]/30 transition-all flex items-center justify-center gap-2 text-sm sm:text-base focus-visible:ring-2 focus-visible:ring-[#1E8E3E] outline-none cursor-pointer disabled:opacity-75 disabled:cursor-wait"
-            >
-              <svg class="btn-icon-default w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-              </svg>
-              <svg class="btn-spinner hidden w-5 h-5 animate-spin shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
-                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
-              </svg>
-              <span class="btn-label">Enviar para o WhatsApp e Receber Cotação</span>
-            </button>
-          </form>
         </div>
-      </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#F4F9F7] border border-[#D6E6E0]">
+            <span class="font-semibold text-[#122B3F]">Manifesto (MTR)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EBF7EE] text-[#146B2E]">Emitido</span>
+          </div>
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#EDF6FC] border border-[#38B6F0]/35">
+            <span class="font-semibold text-[#122B3F]">Transporte Licenciado</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-[#0066B3]">Ativo</span>
+          </div>
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#F4F9F7] border border-[#D6E6E0]">
+            <span class="font-semibold text-[#122B3F]">Certificado (CDF)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EBF7EE] text-[#146B2E]">Garantido</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Foto Operação com Pill Glassmorphism -->
+      <article class="group relative rounded-2xl overflow-hidden bg-[#0D5B8F] min-h-[280px] shadow-[0_20px_44px_-18px_rgba(13,91,143,0.34)] border border-[#D6E6E0]/60 flex flex-col items-center justify-between p-5 text-center">
+        <img
+          src="/assets/card_residuos_classe2.webp"
+          alt="Caminhão Roll-on Roll-off EcoFlux em operação"
+          width="800"
+          height="450"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-70 group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0A1622]/90 via-[#0D5B8F]/35 to-transparent pointer-events-none" aria-hidden="true"></div>
+        <div class="relative z-10 w-full flex justify-start">
+          <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white">
+            100% REGULARIZADO
+          </span>
+        </div>
+        <a
+          href="#servicos"
+          data-tracking="bento-ver-residuos"
+          class="relative z-10 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white text-xs font-bold shadow-lg transition"
+        >
+          <span>Ver Tipos de Resíduos</span>
+          <span aria-hidden="true">&darr;</span>
+        </a>
+        <p class="relative z-10 text-xs text-[#DCEFF9]">
+          Licenças municipal, estadual e interestadual vigentes.
+        </p>
+      </article>
+
+      <!-- Card 4: Cobertura Interestadual + Segurança Jurídica -->
+      <article class="rounded-2xl bg-[#0B1C2C] text-white p-5 shadow-[0_20px_44px_-18px_rgba(11,28,44,0.45)] border border-[#1E3A52] flex flex-col justify-between gap-4 min-h-[280px]">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#38B6F0]">COBERTURA INTERESTADUAL</span>
+          <span class="w-2 h-2 rounded-full bg-[#52BE38] shadow-[0_0_8px_#52BE38]"></span>
+        </div>
+        <div class="space-y-2">
+          <p class="text-sm sm:text-base font-bold leading-snug text-white">
+            Segurança jurídica para indústrias, agronegócio e saúde.
+          </p>
+          <p class="text-xs text-[#9FB7C9] leading-relaxed">
+            Base operacional em Morrinhos–GO com rotas licenciadas em 6 estados.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          {['GO', 'TO', 'MT', 'MS', 'MG', 'BA'].map((uf) => (
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[#EBF7EE]">
+              {uf}
+            </span>
+          ))}
+        </div>
+      </article>
 
     </div>
   </div>
-
-  <!-- Transição Cinematográfica Multi-Stop da Dobra 1 (Hero) para o Azul Gelo Suave da Dobra 2 -->
-  <div
-    class="absolute bottom-0 inset-x-0 h-48 sm:h-64 pointer-events-none z-10"
-    style="background: linear-gradient(180deg, rgba(13, 91, 143, 0) 0%, rgba(56, 182, 240, 0.18) 38%, rgba(190, 227, 248, 0.62) 74%, #DCEFF9 100%);"
-    aria-hidden="true"
-  ></div>
 </section>
