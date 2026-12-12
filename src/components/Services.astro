@@ -18,11 +18,11 @@
       </p>
     </div>
 
-    <!-- Grid de 3 Cards Escalonados (Passo 3 Fleet Telematics) com Imagem de Fundo Opaca -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 md:items-end">
+    <!-- Grid de 3 Cards Flutuantes (Mesmo Tamanho: 1º e 3º alinhados, 2º mais baixo) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 md:items-start">
 
-      <!-- Card 1 (Degrau 1): Resíduos Classe I (Perigosos) -->
-      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] md:min-h-[470px] shadow-[0_22px_48px_-16px_rgba(10,15,22,0.5)] hover:shadow-[0_30px_60px_-14px_rgba(10,15,22,0.68)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between p-6 sm:p-7">
+      <!-- Card 1: Resíduos Classe I (Perigosos) -->
+      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] md:min-h-[480px] shadow-[0_24px_50px_-14px_rgba(10,15,22,0.52)] hover:shadow-[0_32px_64px_-12px_rgba(10,15,22,0.68)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between p-6 sm:p-7">
         <img
           src="/assets/card_residuos_classe1.webp"
           alt="Transporte e destinação de tambores e IBCs de resíduos industriais perigosos Classe I"
@@ -30,9 +30,9 @@
           height="450"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover object-center opacity-28 group-hover:scale-105 group-hover:opacity-35 transition-all duration-500 pointer-events-none"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-58 group-hover:scale-105 group-hover:opacity-68 transition-all duration-500 pointer-events-none"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16] via-[#0B1522]/82 to-[#0A0F16]/65 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16]/90 via-[#0B1522]/48 to-[#0A0F16]/25 pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative z-10 space-y-4">
           <div class="inline-flex items-center gap-1.5 bg-white/12 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20">
@@ -68,8 +68,8 @@
         </div>
       </article>
 
-      <!-- Card 2 (Degrau 2 — Mais alto): Resíduos de Serviços de Saúde (RSS) -->
-      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] md:min-h-[520px] shadow-[0_22px_48px_-16px_rgba(10,15,22,0.5)] hover:shadow-[0_30px_60px_-14px_rgba(10,15,22,0.68)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between p-6 sm:p-7">
+      <!-- Card 2 (Centro — Levemente mais baixo, mesmo tamanho): Resíduos de Serviços de Saúde (RSS) -->
+      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] md:min-h-[480px] md:mt-10 shadow-[0_24px_50px_-14px_rgba(10,15,22,0.52)] hover:shadow-[0_32px_64px_-12px_rgba(10,15,22,0.68)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between p-6 sm:p-7">
         <img
           src="/assets/card_residuos_infectantes.webp"
           alt="Transporte e destinação de bombonas brancas de Resíduos de Serviços de Saúde RSS"
@@ -77,9 +77,9 @@
           height="450"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover object-center opacity-28 group-hover:scale-105 group-hover:opacity-35 transition-all duration-500 pointer-events-none"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-58 group-hover:scale-105 group-hover:opacity-68 transition-all duration-500 pointer-events-none"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16] via-[#0B1522]/82 to-[#0A0F16]/65 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16]/90 via-[#0B1522]/48 to-[#0A0F16]/25 pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative z-10 space-y-4">
           <div class="inline-flex items-center gap-1.5 bg-white/12 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20">
@@ -115,8 +115,8 @@
         </div>
       </article>
 
-      <!-- Card 3 (Degrau 3 — Topo do escalonamento): Resíduos Classe II (Não Perigosos) -->
-      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] md:min-h-[570px] shadow-[0_22px_48px_-16px_rgba(10,15,22,0.5)] hover:shadow-[0_30px_60px_-14px_rgba(10,15,22,0.68)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between p-6 sm:p-7">
+      <!-- Card 3 (Alinhado ao Card 1, mesmo tamanho): Resíduos Classe II (Não Perigosos) -->
+      <article class="group relative rounded-2xl overflow-hidden bg-[#0A0F16] md:min-h-[480px] shadow-[0_24px_50px_-14px_rgba(10,15,22,0.52)] hover:shadow-[0_32px_64px_-12px_rgba(10,15,22,0.68)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between p-6 sm:p-7">
         <img
           src="/assets/card_residuos_classe2.webp"
           alt="Veículo caminhão Roll-on Roll-off em operação de transporte de resíduos industriais Classe II"
@@ -124,9 +124,9 @@
           height="450"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover object-center opacity-28 group-hover:scale-105 group-hover:opacity-35 transition-all duration-500 pointer-events-none"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-58 group-hover:scale-105 group-hover:opacity-68 transition-all duration-500 pointer-events-none"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16] via-[#0B1522]/82 to-[#0A0F16]/65 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F16]/90 via-[#0B1522]/48 to-[#0A0F16]/25 pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative z-10 space-y-4">
           <div class="inline-flex items-center gap-1.5 bg-white/12 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20">
