@@ -195,14 +195,20 @@
     function validatePhone(val) {
       const digits = val.replace(/\D/g, '');
       if (digits.length < 10 || digits.length > 11) return 'Informe um telefone ou WhatsApp válido com DDD (10 ou 11 dígitos).';
-      if (/^(\d)\1+$/.test(digits)) return 'Informe um número de telefone real.';
+      const localNumber = digits.slice(2);
+      if (/^(\d)\1+$/.test(digits) || /^(\d)\1+$/.test(localNumber)) {
+        return 'Informe um número de telefone real (não use dígitos repetidos).';
+      }
       return '';
     }
 
     function validateMessage(val) {
+      if (val.length < 15) {
+        return 'Descreva brevemente sua necessidade (mínimo 15 caracteres).';
+      }
       const words = val.split(/\s+/).filter(Boolean);
-      if (val.length < 15 || words.length < 3) {
-        return 'Descreva brevemente sua necessidade (mínimo 15 caracteres e 3 palavras).';
+      if (words.length < 3) {
+        return 'Escreva uma frase com pelo menos 3 palavras descrevendo sua necessidade.';
       }
       return '';
     }
