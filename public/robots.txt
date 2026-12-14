@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /obrigado.html
 Disallow: /obrigado
+Disallow: /obrigado-contato.html
+Disallow: /obrigado-contato
 
 Sitemap: https://ecoflux.net.br/sitemap.xml
