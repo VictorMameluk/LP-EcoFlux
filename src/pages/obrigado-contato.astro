@@ -39,31 +39,6 @@ import Footer from '../components/Footer.astro';
           </p>
         </div>
 
-        <!-- Resumo Limpo do Contato Enviado (via sessionStorage) -->
-        <div id="contactSummaryCard" class="hidden bg-[#F4F9F7] border border-[#D6E6E0] rounded-2xl p-5 space-y-3.5">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[#0066B3]">
-            Resumo da sua Mensagem
-          </h2>
-          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            <div class="bg-white rounded-xl p-3 border border-[#D6E6E0]">
-              <dt class="text-[11px] uppercase tracking-wider font-semibold text-[#5A7184]">Nome / Empresa</dt>
-              <dd id="summaryName" class="mt-0.5 font-bold text-[#122B3F] break-words">-</dd>
-            </div>
-            <div class="bg-white rounded-xl p-3 border border-[#D6E6E0]">
-              <dt class="text-[11px] uppercase tracking-wider font-semibold text-[#5A7184]">E-mail</dt>
-              <dd id="summaryEmail" class="mt-0.5 font-bold text-[#122B3F] break-words">-</dd>
-            </div>
-            <div class="bg-white rounded-xl p-3 border border-[#D6E6E0] sm:col-span-2">
-              <dt class="text-[11px] uppercase tracking-wider font-semibold text-[#5A7184]">Telefone / WhatsApp</dt>
-              <dd id="summaryPhone" class="mt-0.5 font-bold text-[#122B3F]">-</dd>
-            </div>
-            <div class="bg-white rounded-xl p-3 border border-[#D6E6E0] sm:col-span-2">
-              <dt class="text-[11px] uppercase tracking-wider font-semibold text-[#5A7184]">Mensagem</dt>
-              <dd id="summaryMessage" class="mt-0.5 text-[#3F5568] leading-relaxed break-words">-</dd>
-            </div>
-          </dl>
-        </div>
-
         <!-- Opção para Agilizar Atendimento via WhatsApp -->
         <div class="pt-4 border-t border-[#E4EFEA] text-center space-y-3.5">
           <p class="text-sm font-medium text-[#3F5568]">
@@ -92,22 +67,6 @@ import Footer from '../components/Footer.astro';
 
   <script is:inline>
     (function () {
-      const summaryCard = document.getElementById('contactSummaryCard');
-      let contactData = null;
-
-      try {
-        const raw = window.sessionStorage.getItem('ecoflux_last_contact');
-        if (raw) contactData = JSON.parse(raw);
-      } catch (_) {}
-
-      if (contactData && summaryCard) {
-        document.getElementById('summaryName').textContent = contactData.name || '-';
-        document.getElementById('summaryEmail').textContent = contactData.email || '-';
-        document.getElementById('summaryPhone').textContent = contactData.phone || '-';
-        document.getElementById('summaryMessage').textContent = contactData.message || '-';
-        summaryCard.classList.remove('hidden');
-      }
-
       if (typeof window.pushTracking === 'function') {
         window.pushTracking({
           event: 'contact_thank_you_view',
