@@ -190,12 +190,40 @@
 
         if (firstInvalid) {
           if (successEl) successEl.classList.add('hidden');
-          if (errorEl) errorEl.classList.remove('hidden');
+          if (errorEl) {
+            errorEl.textContent = 'Por favor, preencha o tipo de resíduo, volume e a localidade para prosseguir.';
+            errorEl.classList.remove('hidden');
+          }
           firstInvalid.focus();
           pushTracking({
             event: 'form_validation_error',
             event_category: 'engagement',
             event_action: 'validation_failed',
+            event_label: 'simulador_whatsapp_' + formId
+          });
+          return;
+        }
+
+        // Validação específica para Volume e Frequência (evita texto aleatório como "adasda")
+        const hasNumber = /\d/.test(volume);
+        const hasValidUnitOrFreq = /(kg|quilo|ton|tonelada|litro|tambor|bombona|ca[cç]amba|m3|m³|ibc|pallet|palete|saco|container|cont[eê]iner|[uú]nica|pontual|semanal|quinzenal|mensal|di[aá]ri[ao]|emergencial)/i.test(volume);
+        const isVolumeValid = volume.length >= 3 && (hasNumber || hasValidUnitOrFreq) && !/^([a-zA-Z])\1{2,}$/.test(volume);
+
+        if (!isVolumeValid) {
+          if (volumeEl) {
+            volumeEl.classList.add('border-red-500', 'ring-2', 'ring-red-500/30');
+            volumeEl.setAttribute('aria-invalid', 'true');
+            volumeEl.focus();
+          }
+          if (successEl) successEl.classList.add('hidden');
+          if (errorEl) {
+            errorEl.textContent = 'Informe um volume ou frequência válida (ex.: 5 toneladas, 10 tambores mensal ou coleta única).';
+            errorEl.classList.remove('hidden');
+          }
+          pushTracking({
+            event: 'form_validation_error',
+            event_category: 'engagement',
+            event_action: 'validation_failed_volume',
             event_label: 'simulador_whatsapp_' + formId
           });
           return;
